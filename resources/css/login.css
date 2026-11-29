@@ -1,0 +1,225 @@
+/* Design Tokens & Color Variables */
+:root, [data-bs-theme="light"] {
+    --primary-navy: #142D4E;
+    --secondary-blue: #254B70;
+    --unesa-gold: #D99B26;
+    --location-blue: #007AFF;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-error: #DC2626;
+
+    --app-primary: #142D4E;
+    --app-on-primary: #FFFFFF;
+    --app-secondary: #254B70;
+    --app-on-secondary: #FFFFFF;
+    --app-bg: #F4F7FA;
+    --app-on-bg: #1E293B;
+    --app-surface: #FFFFFF;
+    --app-surface-translucent: rgba(255, 255, 255, 0.95);
+    --app-on-surface: #1E293B;
+    --app-surface-variant: #F1F5F9;
+    --app-on-surface-variant: #627188;
+    --app-border: #E2E8F0;
+}
+
+[data-bs-theme="dark"] {
+    --app-primary: #60A5FA;
+    --app-on-primary: #0B1626;
+    --app-secondary: #254B70;
+    --app-on-secondary: #FFFFFF;
+    --app-bg: #0B1626;
+    --app-on-bg: #F1F5F9;
+    --app-surface: #112238;
+    --app-surface-translucent: rgba(17, 34, 56, 0.95);
+    --app-on-surface: #F1F5F9;
+    --app-surface-variant: #182F4D;
+    --app-on-surface-variant: #94A3B8;
+    --app-border: #243B55;
+}
+
+/* Base & Typography */
+body {
+    background-color: var(--app-bg);
+    color: var(--app-on-bg);
+    font-family: "Instrument Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body::selection {
+    background-color: var(--app-primary);
+    color: var(--app-on-primary);
+}
+
+.font-headline { font-family: "Jost", sans-serif; }
+.font-title, .font-body, .font-label { font-family: "Instrument Sans", sans-serif; }
+.font-mono-code { font-family: "Source Code Pro", monospace; font-variant-numeric: tabular-nums; }
+
+.text-display-lg { font-size: 36px; line-height: 42px; letter-spacing: -0.5px; font-weight: 700; }
+.text-headline-lg { font-size: 24px; line-height: 30px; letter-spacing: -0.25px; font-weight: 600; }
+.text-headline-md { font-size: 20px; line-height: 26px; letter-spacing: -0.15px; font-weight: 600; }
+.text-title-md { font-size: 16px; line-height: 22px; letter-spacing: 0px; font-weight: 600; }
+.text-body-md { font-size: 14px; line-height: 21px; letter-spacing: 0px; font-weight: 400; }
+.text-body-sm { font-size: 13px; line-height: 19px; letter-spacing: 0px; font-weight: 400; }
+.text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0px; font-weight: 600; }
+.text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.1px; font-weight: 500; }
+.text-mono-sm { font-size: 12px; line-height: 16px; letter-spacing: 0px; font-weight: 500; }
+
+/* Material Symbols Alignment */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Custom Surfaces & Borders */
+.bg-primary-navy { background-color: var(--primary-navy); }
+.text-primary-navy { color: var(--primary-navy); }
+.bg-unesa-gold { background-color: var(--unesa-gold); }
+.border-primary-navy { border-color: var(--primary-navy) !important; }
+
+.bg-app-surface { background-color: var(--app-surface); }
+.bg-app-surface-translucent { background-color: var(--app-surface-translucent); }
+.bg-app-surface-variant { background-color: var(--app-surface-variant); }
+.bg-app-primary { background-color: var(--app-primary); }
+
+.text-app-primary { color: var(--app-primary); }
+.text-app-on-primary { color: var(--app-on-primary); }
+.text-app-on-surface { color: var(--app-on-surface); }
+.text-app-on-surface-variant { color: var(--app-on-surface-variant); }
+.text-status-error { color: var(--color-error); }
+.text-status-success { color: var(--color-success); }
+
+.border-app { border: 1px solid var(--app-border) !important; }
+.bg-divider { background-color: var(--app-border); height: 1px; }
+
+/* Custom Radii & Spacing */
+.rounded-app-sm { border-radius: 6px; }
+.rounded-app-md { border-radius: 12px; }
+.rounded-app-lg { border-radius: 16px; }
+.rounded-app-xl { border-radius: 20px; }
+.p-section { padding: 32px; }
+
+/* Left Panel Overlay */
+.hero-gradient-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(20, 45, 78, 0.95) 0%,
+    rgba(20, 45, 78, 0.75) 50%,
+    rgba(20, 45, 78, 0.80) 100%
+    );
+}
+
+/* Interactive Controls & Transitions */
+.transition-state {
+  transition: all 120ms ease-out;
+}
+
+.btn-theme-toggle {
+  width: 40px;
+  height: 40px;
+  background-color: var(--app-surface);
+  color: var(--app-on-surface);
+  border: 1px solid var(--app-border);
+}
+.btn-theme-toggle:hover {
+  background-color: var(--app-surface-variant);
+}
+.btn-theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.form-control-unesa {
+  background-color: var(--app-surface-variant);
+  border: 1px solid var(--app-border);
+  color: var(--app-on-surface);
+  border-radius: 12px;
+  padding: 10px 12px 10px 40px;
+  font-size: 14px;
+  line-height: 21px;
+  transition: all 120ms ease-out;
+}
+.form-control-unesa::placeholder {
+  color: var(--app-on-surface-variant);
+  opacity: 1;
+}
+.form-control-unesa:focus {
+  background-color: var(--app-surface-variant);
+  color: var(--app-on-surface);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--location-blue);
+  outline: none;
+}
+
+.form-check-input-unesa {
+  width: 16px;
+  height: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  cursor: pointer;
+}
+.form-check-input-unesa:checked {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+.form-check-input-unesa:focus {
+  box-shadow: 0 0 0 2px var(--location-blue);
+}
+
+.btn-unesa-primary {
+  background-color: var(--app-primary);
+  color: var(--app-on-primary);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: all 120ms ease-out;
+}
+.btn-unesa-primary:hover {
+  background-color: var(--app-primary);
+  color: var(--app-on-primary);
+  opacity: 0.95;
+}
+.btn-unesa-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-unesa-sso {
+  background-color: var(--app-surface-variant);
+  color: var(--app-on-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: all 120ms ease-out;
+}
+.btn-unesa-sso:hover {
+  background-color: var(--app-surface-variant);
+  color: var(--app-on-surface);
+  opacity: 0.9;
+}
+.btn-unesa-sso:active {
+  transform: scale(0.98);
+}
+
+.btn-unesa-guest {
+  background: transparent;
+  border: none;
+  color: var(--app-on-surface-variant);
+  border-radius: 12px;
+  padding: 8px;
+  transition: all 120ms ease-out;
+}
+.btn-unesa-guest:hover {
+  color: var(--app-on-surface);
+}
+
+.focus-ring-blue:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--location-blue);
+}
