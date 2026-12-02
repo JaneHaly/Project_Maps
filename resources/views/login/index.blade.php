@@ -15,49 +15,52 @@
 </head>
 <body>
 
-    <div class="container-fluid p-0">
-        <div class="row g-0 min-vh-100" style="min-height: 1024px;">
+  <div class="container-fluid p-0">
+    <div class="row g-0 min-vh-100" style="min-height: 1024px;">
       
-        <!-- Left Spatial Showcase Panel -->
-        <aside class="col-lg-7 d-none d-lg-flex flex-column justify-content-between position-relative overflow-hidden bg-primary-navy p-section">
-            <img src="{{ asset('images/login.jpg') }}" alt="Gedung Perpustakaan Pusat Universitas Negeri Surabaya" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
-            <div class="position-absolute top-0 start-0 w-100 h-100 hero-gradient-overlay" aria-hidden="true"></div>
+      <!-- Left Spatial Showcase Panel -->
+      <aside class="col-lg-7 d-none d-lg-flex flex-column justify-content-between position-relative overflow-hidden bg-primary-navy p-section">
+        <img src="{{ asset('images/login.jpg') }}" alt="Gedung Perpustakaan Pusat Universitas Negeri Surabaya" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+        <div class="position-absolute top-0 start-0 w-100 h-100 hero-gradient-overlay" aria-hidden="true"></div>
 
-            <!-- Top Brand Mark -->
-                <header class="position-relative z-1 d-flex align-items-center gap-3">
-                    <div class="position-relative d-inline-flex align-items-center justify-content-center rounded-app-md bg-white text-primary-navy shadow" style="width: 44px; height: 44px;">
-                        <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">map</span>
-                        <span class="position-absolute rounded-circle bg-unesa-gold border border-2 border-primary-navy" style="width: 12px; height: 12px; top: -4px; right: -4px;" aria-hidden="true"></span>
-                    </div>
-                    <div class="d-flex flex-column">
-                        <span class="font-headline text-headline-md text-white">Campus Map UNESA</span>
-                        <span class="font-label text-label-sm text-white text-opacity-75">Universitas Negeri Surabaya</span>
-                    </div>
-                </header>
+        <!-- Top Brand Mark -->
+        <header class="position-relative z-1 d-flex align-items-center gap-3">
+          <div class="position-relative d-inline-flex align-items-center justify-content-center rounded-app-md bg-white text-primary-navy shadow" style="width: 44px; height: 44px;">
+            <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">map</span>
+            <span class="position-absolute rounded-circle bg-unesa-gold border border-2 border-primary-navy" style="width: 12px; height: 12px; top: -4px; right: -4px;" aria-hidden="true"></span>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="font-headline text-headline-md text-white">Campus Map UNESA</span>
+            <span class="font-label text-label-sm text-white text-opacity-75">Universitas Negeri Surabaya</span>
+          </div>
+        </header>
 
-                <!-- Bottom Editorial & Spatial Preview -->
-                <div class="position-relative z-1 d-flex flex-column gap-4" style="max-width: 576px;">
-                    <div class="d-flex flex-column gap-3">
-                        <h2 class="font-headline text-display-lg text-white mb-0">Navigasi Kampus Lebih Mudah</h2>
-                        <p class="font-body text-body-md text-white text-opacity-75 mb-0" style="max-width: 65ch;">Temukan gedung fakultas, perpustakaan, fasilitas parkir, dan rute tercepat di area Ketintang dan Lidah Wetan dalam satu peta interaktif.</p>
-                    </div>
-                </div>
+        <!-- Bottom Editorial & Spatial Preview -->
+        <div class="position-relative z-1 d-flex flex-column gap-4" style="max-width: 576px;">
+          <div class="d-flex flex-column gap-3">
+            <h2 class="font-headline text-display-lg text-white mb-0">
+              Navigasi Kampus Lebih Mudah
+            </h2>
+            <p class="font-body text-body-md text-white text-opacity-75 mb-0" style="max-width: 65ch;">
+              Temukan gedung fakultas, perpustakaan, fasilitas parkir, dan rute tercepat di area Ketintang dan Lidah Wetan dalam satu peta interaktif.
+            </p>
+          </div>
 
-                <!-- Floating Spatial Landmark Pill -->
-                <div class="d-inline-flex align-items-center justify-content-between gap-3 p-3 rounded-app-lg bg-app-surface-translucent border-app shadow-lg" style="max-width: 448px;">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-app-md bg-app-surface-variant text-app-primary" style="width: 40px; height: 40px;">
-                            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">local_library</span>
-                        </div>
-                        <div class="d-flex flex-column">
-                            <span class="font-title text-title-md text-app-on-surface">Perpustakaan Pusat</span>
-                            <span class="font-body text-body-sm text-app-on-surface-variant">Kampus Ketintang • Wi-Fi &amp; Parkir</span>
-                        </div>
-                    </div>
-                    <span class="font-mono-code text-mono-sm text-app-primary">4 mnt</span>
-                </div>
+          <!-- Floating Spatial Landmark Pill -->
+          <div class="d-inline-flex align-items-center justify-content-between gap-3 p-3 rounded-app-lg bg-app-surface-translucent border-app shadow-lg" style="max-width: 448px;">
+            <div class="d-flex align-items-center gap-3">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-app-md bg-app-surface-variant text-app-primary" style="width: 40px; height: 40px;">
+                <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">local_library</span>
+              </div>
+              <div class="d-flex flex-column">
+                <span class="font-title text-title-md text-app-on-surface">Perpustakaan Pusat</span>
+                <span class="font-body text-body-sm text-app-on-surface-variant">Kampus Ketintang • Wi-Fi &amp; Parkir</span>
+              </div>
             </div>
-        </aside>
+            <span class="font-mono-code text-mono-sm text-app-primary">4 mnt</span>
+          </div>
+        </div>
+      </aside>
 
       <!-- Right Auth Form Column -->
       <div class="col-12 col-lg-5 d-flex flex-column justify-content-between p-4 p-lg-5">
@@ -172,5 +175,6 @@
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
 </body>
 </html>
