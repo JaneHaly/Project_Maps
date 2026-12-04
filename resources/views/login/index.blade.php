@@ -196,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
               <div class="relative flex items-center">
                 <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
-                <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="nama@unesa.ac.id" class="w-full pl-10 pr-3 py-2.5 rounded-md bg-light-surface-variant dark:bg-dark-surface-variant border border-light-border dark:border-dark-border font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-2 focus:ring-location-blue focus:border-transparent transition duration-state-change ease-state-change">
+                <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="nama@mhs.unesa.ac.id" class="w-full pl-10 pr-3 py-2.5 rounded-md bg-light-surface-variant dark:bg-dark-surface-variant border border-light-border dark:border-dark-border font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-2 focus:ring-location-blue focus:border-transparent transition duration-state-change ease-state-change">
               </div>
             </div>
 
