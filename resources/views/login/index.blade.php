@@ -222,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   Ingat saya
                 </span>
               </label>
-              <a href="#lupa-sandi" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-location-blue rounded-sm" data-design-text-token="label-sm">
+              <a href="{{ route('password.forgot') }}" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-location-blue rounded-sm" data-design-text-token="label-sm">
                 Lupa kata sandi?
               </a>
             </div>
