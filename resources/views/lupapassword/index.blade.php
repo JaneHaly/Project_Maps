@@ -35,7 +35,6 @@
 
         .page-shell { min-height: 100vh; }
 
-        /* Panel foto sebelah kiri */
         .visual-panel {
             position: relative;
             min-height: 100vh;
@@ -147,7 +146,6 @@
         .visual-note small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
         .visual-footer { color: rgba(255,255,255,.72); font-size: 12px; }
 
-        /* Panel formulir */
         .form-panel {
             min-height: 100vh;
             padding: 28px clamp(22px, 4vw, 58px) 20px;
@@ -516,8 +514,8 @@
             accountInput.focus();
             return;
         }
-        if (account.includes('@') && !/^[^\s@]+@unesa\.ac\.id$/i.test(account)) {
-            showFeedback('Gunakan alamat email dengan domain @mhs.unesa.ac.id.', 'error');
+        if (account.includes('@') && !/^[^\s@]+@mhs\.unesa\.ac\.id$/i.test(account)) {
+            showFeedback('Gunakan alamat email mahasiswa dengan domain @mhs.unesa.ac.id.', 'error');
             accountInput.focus();
             return;
         }
@@ -558,7 +556,7 @@
             otpInputs.find(input => !input.value)?.focus();
             return;
         }
-        // DEMO FRONT-END: validasi kode sebenarnya harus dilakukan di server Laravel.
+
         goToStep(3);
     });
 
@@ -592,7 +590,7 @@
             document.getElementById('confirm-password').focus();
             return;
         }
-        // DEMO FRONT-END: jangan menyimpan kata sandi dari JavaScript.
+        
         goToStep(4);
     });
 })();
