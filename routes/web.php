@@ -10,3 +10,7 @@ Route::get('/', function () {
 Route::get('/login', function () {
     return view('login.index');
 })->name('login');
+
+// lupa password
+Route::view('/lupa-sandi', 'lupapassword.index')
+    ->name('password.forgot');
