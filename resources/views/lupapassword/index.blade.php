@@ -394,7 +394,7 @@
                                 <label for="account" class="form-label">Email UNESA atau NIM / NIP</label>
                                 <div class="input-wrap">
                                     <i class="bi bi-person-vcard"></i>
-                                    <input class="form-control" id="account" name="account" type="text" placeholder="nama@unesa.ac.id atau NIM / NIP" autocomplete="username" required>
+                                    <input class="form-control" id="account" name="account" type="text" placeholder="nama@mhs.unesa.ac.id atau NIM / NIP" autocomplete="username" required>
                                 </div>
                                 <div class="field-hint">Gunakan akun yang terdaftar pada Campus Map UNESA.</div>
                             </div>
@@ -517,7 +517,7 @@
             return;
         }
         if (account.includes('@') && !/^[^\s@]+@unesa\.ac\.id$/i.test(account)) {
-            showFeedback('Gunakan alamat email dengan domain @unesa.ac.id.', 'error');
+            showFeedback('Gunakan alamat email dengan domain @mhs.unesa.ac.id.', 'error');
             accountInput.focus();
             return;
         }
