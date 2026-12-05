@@ -1,4 +1,4 @@
-{{-- Tombol layer / zoom / reset. Harus berada di dalam elemen [data-map]. --}}
+{{-- Tombol zoom / reset. Harus berada di dalam elemen [data-map]. --}}
 @props(['variant' => 'desktop']) {{-- desktop | mobile --}}
 @php
     $desktop = $variant === 'desktop';
@@ -9,11 +9,6 @@
     $hover   = $desktop ? 'hover:bg-background' : '';
 @endphp
 <div class="absolute {{ $wrap }} z-20 flex flex-col gap-gutter-sm">
-    <button type="button" aria-label="Lapisan peta"
-            class="{{ $size }} rounded-full {{ $surface }} border border-border shadow-md flex items-center justify-center text-primary {{ $hover }}">
-        <x-ui.icon name="layers" :class="$icon" />
-    </button>
-
     <div class="flex flex-col {{ $surface }} border border-border rounded-full shadow-md overflow-hidden divide-y divide-border">
         <button type="button" data-map-action="zoom-in" aria-label="Perbesar peta"
                 class="{{ $size }} flex items-center justify-center text-primary {{ $hover }}">

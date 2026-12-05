@@ -1,6 +1,6 @@
 @props([
     'variant'    => 'desktop', // desktop = filter di sidebar | mobile = chip bergulir di atas peta
-    'categories' => config('campusmap.categories'),
+    'categories' => config('campusmap.categories', []),
 ])
 @if ($variant === 'mobile')
     <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar pb-1 pointer-events-auto">

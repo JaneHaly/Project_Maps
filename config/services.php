@@ -35,8 +35,9 @@ return [
         ],
     ],
 
-    'openrouteservice' => [
-    'api_key' => env('OPENROUTESERVICE_API_KEY'),
+    'graphhopper' => [
+        'api_key' => env('GRAPHHOPPER_API_KEY'),
+        'base_url' => env('GRAPHHOPPER_BASE_URL', 'https://graphhopper.com/api/1'),
     ],
 
 ];

@@ -67,13 +67,10 @@ class BuildingService
             'in_sidebar' => false,
         ];
 
-        $walk = $b['walk_minutes'] . ' menit jalan';
-        $km   = number_format($b['distance_m'] / 1000, 1) . ' km';
-
         return $b + [
             'id'           => $id,
-            'meta'         => "{$km} · {$walk}",
-            'meta_detail'  => "{$b['campus']} · {$walk} ({$b['distance_m']} m)",
+            'meta'         => $b['campus'],
+            'meta_detail'  => $b['campus'],
             'photo_url'    => asset('images/buildings/' . ($b['photo'] ?? 'placeholder.svg')),
             'indoor_label' => 'Explore Indoor Map' . ($b['floors'] ? " · {$b['floors']} Lantai" : ''),
         ];

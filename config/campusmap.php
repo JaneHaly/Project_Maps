@@ -32,17 +32,7 @@ return [
     'navigation' => [
         ['label' => 'Map',             'mobile_label' => 'Map',        'icon' => 'map',      'route' => 'map'],
         ['label' => 'Indoor Explorer', 'mobile_label' => 'Indoor',     'icon' => 'layers',   'route' => null],
-        ['label' => 'Food Court',      'mobile_label' => 'Food Court', 'icon' => 'utensils', 'route' => null],
         ['label' => 'Profile',         'mobile_label' => 'Profile',    'icon' => 'user',     'route' => null, 'desktop' => false],
-    ],
-
-    // 'building' = gedung yang dipilih saat chip diklik (versi mobile).
-    'categories' => [
-        ['label' => 'Gedung',       'icon' => 'building-2',    'icon_class' => '',             'building' => 'fakultas-teknik'],
-        ['label' => 'Parkir',       'icon' => 'parking-circle', 'icon_class' => 'text-accent',  'building' => 'parkir'],
-        ['label' => 'Masjid',       'icon' => 'moon-star',     'icon_class' => 'text-success', 'building' => 'masjid'],
-        ['label' => 'Perpustakaan', 'icon' => 'book-open',     'icon_class' => 'text-primary', 'building' => 'perpustakaan'],
-        ['label' => 'Food Court',   'icon' => 'utensils',      'icon_class' => 'text-warning', 'building' => 'food-court'],
     ],
 
     // Key array = id gedung (dipakai di URL/JS). Foto ada di public/images/buildings/.
@@ -51,8 +41,6 @@ return [
         'fakultas-teknik' => [
             'name'         => 'Fakultas Teknik',
             'campus'       => 'Kampus A',
-            'distance_m'   => 320,
-            'walk_minutes' => 4,
             'description'  => 'Gedung perkuliahan, laboratorium teknik, Wi-Fi kampus, dan area parkir terpadu.',
             'badge'        => ['label' => 'Buka', 'variant' => 'success'],
             'facilities'   => [
@@ -75,8 +63,6 @@ return [
         'perpustakaan' => [
             'name'         => 'Danau Unesa Ketintang',
             'campus'       => 'Kampus A',
-            'distance_m'   => 410,
-            'walk_minutes' => 5,
             'description'  => 'Ruang baca tenang, coworking space, dan Wi-Fi cepat.',
             'summary'      => 'Ruang baca tenang, coworking space, dan Wi-Fi cepat.',
             'badge'        => ['label' => 'Indoor', 'variant' => 'accent'],
@@ -92,8 +78,6 @@ return [
         'gedung-a1' => [
             'name'         => 'Gedung A1 · Rektorat',
             'campus'       => 'Kampus A',
-            'distance_m'   => 480,
-            'walk_minutes' => 6,
             'description'  => 'Pusat administrasi mahasiswa dan auditorium utama.',
             'summary'      => 'Pusat administrasi mahasiswa dan auditorium utama.',
             'badge'        => ['label' => 'Indoor', 'variant' => 'accent'],
@@ -109,8 +93,6 @@ return [
         'food-court' => [
             'name'         => 'Food Court G1',
             'campus'       => 'Kampus A',
-            'distance_m'   => 160,
-            'walk_minutes' => 2,
             'description'  => 'Sentra kuliner mahasiswa dengan 12 tenant terjangkau.',
             'summary'      => '12 tenant makanan & minuman kampus.',
             'badge'        => ['label' => 'Kuliner', 'variant' => 'warning'],
@@ -126,8 +108,6 @@ return [
         'masjid' => [
             'name'         => 'Masjid Kampus',
             'campus'       => 'Kampus A',
-            'distance_m'   => 240,
-            'walk_minutes' => 3,
             'description'  => 'Tempat ibadah utama dengan area wudhu terpisah.',
             'lat' => -7.313768, 
             'lng' => 112.725260,
@@ -141,8 +121,6 @@ return [
         'parkir' => [
             'name'         => 'Area Parkir FT',
             'campus'       => 'Kampus A',
-            'distance_m'   => 390,
-            'walk_minutes' => 5,
             'description'  => 'Area parkir motor dan mobil beratap.',
             'lat' => -7.316140, 
             'lng' => 112.727477,

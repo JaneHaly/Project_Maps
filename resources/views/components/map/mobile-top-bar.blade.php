@@ -1,4 +1,4 @@
-{{-- Header melayang di atas peta (khusus mobile): logo, kampus, profil, pencarian, chip kategori --}}
+{{-- Header melayang di atas peta (khusus mobile): logo, kampus, profil, pencarian. --}}
 <div class="relative z-20 pt-gutter-md px-page-margin flex flex-col gap-gutter-sm pointer-events-none">
     <header class="flex items-center justify-between gap-gutter-sm pointer-events-auto">
         <div class="bg-surface/95 backdrop-blur-md px-gutter-md py-gutter-xs rounded-full border border-border shadow-sm">
@@ -20,6 +20,4 @@
             </button>
         </x-ui.search-input>
     </div>
-
-    <x-map.category-chips variant="mobile" />
 </div>

@@ -415,7 +415,22 @@ navigationButton.addEventListener('click', async () => {
         }
 
         console.log('Garis rute berhasil ditampilkan.');
-        alert('Rute berhasil ditampilkan di peta!');
+
+        // Tampilkan ringkasan jarak & waktu dari GraphHopper (jika tersedia).
+        const routeProps = routeData.features[0].properties || {};
+        const distance = routeProps.distance
+            ? `${(routeProps.distance / 1000).toFixed(1)} km`
+            : null;
+        const duration = routeProps.duration
+            ? `${Math.max(1, Math.round(routeProps.duration / 60))} menit`
+            : null;
+        const summary = [distance, duration].filter(Boolean).join(' · ');
+
+        alert(
+            summary
+                ? `Rute berhasil ditampilkan (${summary}).`
+                : 'Rute berhasil ditampilkan di peta!'
+        );
 
     } catch (error) {
         console.error('Kesalahan navigasi:', error);

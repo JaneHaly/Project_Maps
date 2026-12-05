@@ -11,7 +11,6 @@
         </div>
 
         <x-ui.search-input variant="desktop" data-sidebar-search="true" />
-        <x-map.category-chips variant="desktop" />
     </div>
 
     <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
