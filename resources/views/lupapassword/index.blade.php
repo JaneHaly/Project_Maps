@@ -4,6 +4,8 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="{{ asset('js/lupapassword.js') }}" defer></script>
     <link rel="stylesheet" href="{{ asset('css/lupapassword.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,12 +36,25 @@
         <h4>Kode verifikasi</h4>
 
         <div class="otp-group">
-            <input type="text" maxlength="1" class="form-control text-center">
-            <input type="text" maxlength="1" class="form-control text-center">
-            <input type="text" maxlength="1" class="form-control text-center">
-            <input type="text" maxlength="1" class="form-control text-center">
-            <input type="text" maxlength="1" class="form-control text-center">
-            <input type="text" maxlength="1" class="form-control text-center">
+
+        <input type="text" maxlength="1" inputmode="numeric"
+            class="form-control text-center otp-box"
+            autocomplete="one-time-code" aria-label="Digit 1">
+
+        <input type="text" maxlength="1" inputmode="numeric"
+            class="form-control text-center otp-box" aria-label="Digit 2">
+
+        <input type="text" maxlength="1" inputmode="numeric"
+            class="form-control text-center otp-box" aria-label="Digit 3">
+
+        <input type="text" maxlength="1" inputmode="numeric"
+            class="form-control text-center otp-box" aria-label="Digit 4">
+
+        <input type="text" maxlength="1" inputmode="numeric"
+            class="form-control text-center otp-box" aria-label="Digit 5">
+
+        <input type="text" maxlength="1" inputmode="numeric"
+            class="form-control text-center otp-box" aria-label="Digit 6">
         </div>
 
         <button type="button" class="btn-verify"> 
