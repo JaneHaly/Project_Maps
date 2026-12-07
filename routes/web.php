@@ -11,6 +11,8 @@ Route::get('/login', function () {
     return view('login.index');
 })->name('login');
 
-// lupa password
 Route::view('/lupa-sandi', 'lupapassword.index')
     ->name('password.forgot');
+
+Route::view('/ubah-password', 'lupapassword.reset-password')
+    ->name('password.reset.form');
