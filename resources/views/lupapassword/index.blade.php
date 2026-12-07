@@ -3,7 +3,8 @@
 <head>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IE0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-   <link rel="stylesheet" href="{{ asset('css/lupapassword.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ asset('css/lupapassword.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -48,6 +49,13 @@
 
     <div class="resend-section">
         <p>Belum menerima kode? <a href="#">Kirim ulang</a></p>
+    </div>
+
+    <div class="back-login">
+        <a href="{{ route('login') }}" class="btn-back">
+        <i class="bi bi-arrow-left"></i>
+        Kembali ke Halaman Login
+        </a>
 
     </div>
     
