@@ -60,3 +60,32 @@ otpInputs.forEach((input, index) => {
     });
 
 });
+
+const otpForm = document.getElementById('otp-form');
+const otpValue = document.getElementById('otp-value');
+const otpFeedback = document.getElementById('otp-feedback');
+
+if (otpForm) {
+
+    otpForm.addEventListener('submit', function(event) {
+
+        const code = Array.from(otpInputs)
+            .map(input => input.value)
+            .join('');
+
+        if (code.length !== 6) {
+            event.preventDefault();
+
+            otpFeedback.textContent =
+                'Masukkan seluruh enam digit kode verifikasi.';
+
+            otpFeedback.className = 'text-danger small mt-2';
+
+            return;
+        }
+
+        otpValue.value = code;
+
+    });
+
+}
