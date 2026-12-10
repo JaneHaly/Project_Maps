@@ -11,17 +11,11 @@ return new class extends Migration
 {
     Schema::create('password_reset_otps', function (Blueprint $table) {
         $table->id();
-
         $table->string('email')->unique();
-
         $table->string('otp_hash');
-
         $table->unsignedTinyInteger('attempts')->default(0);
-
         $table->timestamp('expires_at');
-
         $table->timestamp('verified_at')->nullable();
-
         $table->timestamps();
     });
 }
