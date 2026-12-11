@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNESA Campus Maps</title>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Tinos&display=swap" rel="stylesheet">
+@vite(['resources/css/login.css', 'resources/js/login.js'])
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config={theme:{extend:{colors:{navy:'#1f3656'},fontFamily:{jost:['Jost','sans-serif'],serif:['Tinos','"Times New Roman"','serif']}}}}
-</script>
+<script>tailwind.config={theme:{extend:{colors:{navy:'#1f3656'},fontFamily:{jost:['Jost','sans-serif'],serif:['Tinos','"Times New Roman"','serif']}}}}</script>
 </head>
 <body class="font-serif bg-black">
 
@@ -81,44 +80,5 @@ tailwind.config={theme:{extend:{colors:{navy:'#1f3656'},fontFamily:{jost:['Jost'
     </div>
   </section>
 </main>
-
-<style>
-.bg-before{background-image:url('images/imgbfr.png')}
-.bg-after{background-image:url('images/imgaftr.png')}
-
-/* Animasi panel login tetap bergeser masuk dari kanan */
-@keyframes slide-masuk{from{transform:translateX(100%)}to{transform:translateX(0)}}
-.panel-masuk{animation:slide-masuk .6s cubic-bezier(.22,1,.36,1) both}
-
-@media (prefers-reduced-motion:reduce){
-  .panel-masuk{animation:none}
-  .bg-after{transition:none}
-}
-</style>
-
-<script>
-const landing = document.getElementById('landing');
-const login = document.getElementById('login');
-const bgAfter = document.getElementById('bg-after');
-
-function tampilkanLogin(buka){
-  landing.classList.toggle('hidden', buka);
-  login.classList.toggle('hidden', !buka);
-  login.classList.toggle('flex', buka);
-  
-  // Efek fade khusus pada gambar background
-  bgAfter.classList.toggle('opacity-100', buka);
-  bgAfter.classList.toggle('opacity-0', !buka);
-  
-  window.scrollTo(0, 0);
-}
-
-document.getElementById('btn-login').addEventListener('click', () => {
-  tampilkanLogin(true);
-  document.getElementById('email').focus({preventScroll: true});
-});
-document.getElementById('btn-back').addEventListener('click', () => tampilkanLogin(false));
-document.getElementById('form-login').addEventListener('submit', e => e.preventDefault());
-</script>
 </body>
 </html>

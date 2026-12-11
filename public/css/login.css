@@ -1,0 +1,11 @@
+.bg-before{background-image:url('images/imgbfr.png')}
+.bg-after{background-image:url('images/imgaftr.png')}
+
+/* Animasi panel login tetap bergeser masuk dari kanan */
+@keyframes slide-masuk{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.panel-masuk{animation:slide-masuk .6s cubic-bezier(.22,1,.36,1) both}
+
+@media (prefers-reduced-motion:reduce){
+  .panel-masuk{animation:none}
+  .bg-after{transition:none}
+}
