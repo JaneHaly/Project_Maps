@@ -1,13 +1,10 @@
 {{-- Kartu detail lokasi terpilih. Elemen [data-detail] diperbarui oleh building-selector.js --}}
-@props(['building', 'variant' => 'desktop']) {{-- desktop = panel melayang | mobile = bottom sheet --}}
+@props(['building' => null, 'variant' => 'desktop']) {{-- desktop = panel melayang | mobile = bottom sheet --}}
 @php $mobile = $variant === 'mobile'; @endphp
-<section aria-label="Detail lokasi terpilih"
+@if ($building)
+<section aria-label="Detail lokasi terpilih" data-detail-card
          class="absolute z-20 {{ $mobile ? 'left-0 right-0 bottom-[68px] px-gutter-sm' : 'right-gutter-xl bottom-gutter-xl w-[360px]' }}">
-    <article class="bg-surface border border-border rounded-lg flex flex-col gap-gutter-sm {{ $mobile ? 'p-gutter-md shadow-[0_-4px_24px_rgba(23,45,77,0.12)]' : 'p-gutter-lg shadow-[0_12px_32px_-4px_rgba(23,45,77,0.16)]' }}">
-
-        @if ($mobile)
-            <div class="flex justify-center pb-gutter-xs"><span class="w-9 h-1 rounded-full bg-border-strong"></span></div>
-        @endif
+    <article class="bg-surface border border-border rounded-lg flex flex-col gap-gutter-sm {{ $mobile ? 'p-gutter-md max-h-[min(240px,calc(100dvh-84px))] overflow-y-auto overscroll-contain shadow-[0_-4px_24px_rgba(23,45,77,0.12)]' : 'p-gutter-lg shadow-[0_12px_32px_-4px_rgba(23,45,77,0.16)]' }}">
 
         <div class="flex items-start gap-gutter-md">
             <img data-detail="photo" src="{{ $building['photo_url'] }}" alt="{{ $building['name'] }}"
@@ -20,27 +17,33 @@
                     @endif
                 </div>
                 <p data-detail="campus" class="font-label text-label-md text-accent tabular-nums mt-0.5">{{ $building['meta_detail'] }}</p>
-                <p data-detail="description" class="text-body-sm text-on-surface-muted mt-1 {{ $mobile ? 'line-clamp-2' : '' }}">{{ $building['description'] }}</p>
+
+                {{-- Fasilitas berada di kolom kanan dan diperbarui building-selector.js. --}}
+                <div data-detail="facilities" class="flex flex-wrap gap-gutter-xs mt-1">
+                    @forelse ($building['facilities'] ?? [] as $facility)
+                        <span class="inline-flex items-center gap-gutter-xs rounded-sm bg-background px-gutter-sm py-gutter-xs text-body-sm text-on-surface">
+                            <x-ui.icon :name="$facility['icon'] ?? 'building-2'" class="w-4 h-4 text-primary" />
+                            <span>{{ $facility['label'] ?? '' }}</span>
+                        </span>
+                    @empty
+                        <p class="text-body-sm text-on-surface-muted">Belum ada fasilitas tersedia.</p>
+                    @endforelse
+                </div>
             </div>
         </div>
-
-        {{-- Ganti "#" dengan route('indoor.index') kalau halamannya sudah dibuat --}}
-        <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-accent-container/60 text-on-accent-container hover:bg-accent-container transition-colors duration-state-change">
-            <div class="flex items-center gap-gutter-sm">
-                <x-ui.icon name="door-open" class="w-4 h-4 text-accent" />
-                <span data-detail="indoor" class="font-label text-label-md">{{ $building['indoor_label'] }}</span>
-            </div>
-            <x-ui.icon name="chevron-right" class="w-4 h-4 text-accent" />
-        </a>
 
         <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
             <button type="button" data-start-navigation class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-primary text-on-primary hover:bg-primary/90">
                 <x-ui.icon name="navigation" class="w-4 h-4" />
                 <span class="font-label text-label-lg whitespace-nowrap">Mulai Navigasi</span>
             </button>
-            <button type="button" class="inline-flex items-center justify-center py-gutter-sm px-gutter-md rounded-md bg-surface text-primary border border-border hover:bg-background">
-                <span class="font-label text-label-lg whitespace-nowrap">Lihat Detail</span>
+            {{-- Route indoor belum tersedia; tombol sengaja tanpa href dan dinonaktifkan. --}}
+            <button type="button" disabled aria-disabled="true" title="Halaman Indoor Explorer belum tersedia"
+                    class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-surface text-primary border border-border">
+                <x-ui.icon name="door-open" class="w-4 h-4" />
+                <span class="font-label text-label-lg whitespace-nowrap">Indoor Explorer</span>
             </button>
         </div>
     </article>
 </section>
+@endif

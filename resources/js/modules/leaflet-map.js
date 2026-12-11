@@ -21,6 +21,10 @@ const TONE_COLORS = {
 let userCurrentLocation = null;
 // Menyimpan gedung yang sedang dipilih pengguna.
 let selectedBuildingId = null;
+// Mencegah dua permintaan rute berjalan bersamaan dari tombol mana pun.
+let navigationRequestInFlight = false;
+// Menandai generasi navigasi agar hasil lama diabaikan setelah kampus berganti.
+let navigationGeneration = 0;
 
 /**
  * Membuat tampilan ikon marker menggunakan Lucide.
@@ -72,6 +76,11 @@ export function initLeafletMap() {
     const buildings = data.buildings || [];
 
     selectedBuildingId = data.selected_id || null;
+
+    // Kampus aktif sudah ditentukan Campus Selector sebelum modul ini berjalan.
+    const initialCampusSlug = document.querySelector(
+        '[data-campus-option][data-campus-active="true"]'
+    )?.dataset.campusSlug;
 
     if (!mapConfig) {
         console.error('Konfigurasi peta tidak ditemukan.');
@@ -133,6 +142,63 @@ export function initLeafletMap() {
             markers.set(building.id, marker);
         });
 
+        // Kampus yang sedang ditampilkan oleh peta ini.
+        let activeCampusSlug = null;
+
+        // Tampilkan hanya marker milik kampus aktif. Layer GPS dan rute
+        // tidak disentuh karena dikelola terpisah dari marker gedung.
+        const applyCampusFilter = (campusSlug) => {
+            if (!campusSlug || campusSlug === activeCampusSlug) return;
+
+            activeCampusSlug = campusSlug;
+
+            const matchingMarkers = [];
+
+            markers.forEach((marker, id) => {
+                const building = buildings.find((b) => b.id === id);
+                const matches = building?.campus_slug === campusSlug;
+
+                if (matches) {
+                    matchingMarkers.push(marker);
+
+                    if (!map.hasLayer(marker)) {
+                        map.addLayer(marker);
+                    }
+                } else if (map.hasLayer(marker)) {
+                    map.removeLayer(marker);
+                }
+            });
+
+            // Kampus kosong: biarkan posisi peta apa adanya.
+            if (matchingMarkers.length === 0) return;
+
+            const bounds = L.latLngBounds(
+                matchingMarkers.map((marker) => marker.getLatLng())
+            );
+
+            if (bounds.isValid()) {
+                if (container.getClientRects().length > 0) {
+                    map.fitBounds(bounds, {
+                        padding: [40, 40],
+                        maxZoom: mapConfig.max_zoom,
+                    });
+                } else {
+                    // Wadah tersembunyi tidak punya ukuran; hindari fitBounds
+                    // yang bisa menurunkan zoom ke batas minimum.
+                    map.setView(bounds.getCenter(), mapConfig.zoom);
+                }
+            }
+        };
+
+        // Setiap peta (desktop dan mobile) mengikuti pergantian kampus.
+        document.addEventListener('campus:changed', (event) => {
+            applyCampusFilter(event.detail?.slug);
+        });
+
+        if (initialCampusSlug) {
+            applyCampusFilter(initialCampusSlug);
+        }
+
         // Ketika gedung dipilih, perbarui marker.
         document.addEventListener('building:selected', (event) => {
             const selectedId = event.detail.id;
@@ -151,7 +217,12 @@ export function initLeafletMap() {
                         )
                     );
 
-                    renderIcons(marker.getElement());
+                    // Marker yang sedang difilter tidak punya elemen DOM.
+                    const element = marker.getElement();
+
+                    if (element) {
+                        renderIcons(element);
+                    }
                 }
             });
 
@@ -284,6 +355,12 @@ export function initLeafletMap() {
         });
     });
 
+    // Hentikan navigasi aktif ketika kampus berganti. Marker GPS dan
+    // lingkaran akurasi tidak disentuh karena bukan bagian dari rute.
+    document.addEventListener('campus:changed', () => {
+        stopActiveNavigation();
+    });
+
 }
 
 
@@ -327,122 +404,169 @@ async function requestWalkingRoute(startLocation, destination) {
 
 
 /**
+ * Menghentikan navigasi aktif: hapus garis rute dan pulihkan tombol.
+ * Layer GPS (_userLocationMarker/_userAccuracyCircle) sengaja tidak diubah.
+ */
+function stopActiveNavigation() {
+    // Hasil request yang masih berjalan tidak boleh menggambar rute baru.
+    navigationGeneration += 1;
+
+    document.querySelectorAll('[data-leaflet-map]').forEach((container) => {
+        const map = container._leafletMap;
+
+        if (map?._walkingRouteLayer) {
+            map.removeLayer(map._walkingRouteLayer);
+            map._walkingRouteLayer = null;
+        }
+    });
+
+    document.querySelectorAll('[data-start-navigation]').forEach((button) => {
+        button.disabled = false;
+
+        const label = button.querySelector('span');
+
+        if (label) {
+            label.textContent = 'Mulai Navigasi';
+        }
+    });
+}
+
+
+/**
  * Menghubungkan tombol Mulai Navigasi.
  */
 document.addEventListener('DOMContentLoaded', () => {
-    const navigationButton = document.querySelector(
+    const navigationButtons = document.querySelectorAll(
         '[data-start-navigation]'
     );
 
-    if (!navigationButton) return;
+    navigationButtons.forEach((navigationButton) => {
+        navigationButton.addEventListener('click', async () => {
+            // Cegah permintaan rute kedua selama permintaan pertama berjalan.
+            if (navigationRequestInFlight) {
+                return;
+            }
 
-    
-navigationButton.addEventListener('click', async () => {
-    if (!userCurrentLocation) {
-        alert('Silakan tekan tombol GPS terlebih dahulu.');
-        return;
-    }
+            if (!userCurrentLocation) {
+                alert('Silakan tekan tombol GPS terlebih dahulu.');
+                return;
+            }
 
-    const source = document.getElementById('campusmap-buildings');
-    const data = JSON.parse(source.textContent);
+            const source = document.getElementById('campusmap-buildings');
+            const data = JSON.parse(source.textContent);
 
-    const destination = data.buildings.find(
-        (building) => building.id === selectedBuildingId
-    );
+            const destination = data.buildings.find(
+                (building) => building.id === selectedBuildingId
+            );
 
-    if (!destination) {
-        alert('Gedung tujuan tidak ditemukan.');
-        return;
-    }
+            if (!destination) {
+                alert('Gedung tujuan tidak ditemukan.');
+                return;
+            }
 
-    // Deklarasikan di luar try agar bisa digunakan di finally.
-    const buttonText = navigationButton.querySelector('span');
+            // Deklarasikan di luar try agar bisa digunakan di finally.
+            const buttonText = navigationButton.querySelector('span');
+            const navigationToken = navigationGeneration;
 
-    try {
-        navigationButton.disabled = true;
+            try {
+                // Kunci bersama: hanya satu permintaan rute pada satu waktu.
+                navigationRequestInFlight = true;
+                navigationButton.disabled = true;
 
-        if (buttonText) {
-            buttonText.textContent = 'Mencari rute...';
-        }
+                if (buttonText) {
+                    buttonText.textContent = 'Mencari rute...';
+                }
 
+                const routeData = await requestWalkingRoute(
+                    userCurrentLocation,
+                    destination
+                );
 
-        const routeData = await requestWalkingRoute(
-            userCurrentLocation,
-            destination
-        );
+                // Kampus berganti saat request berjalan: hasilnya dibuang.
+                if (navigationToken !== navigationGeneration) {
+                    return;
+                }
 
-        console.log('Data rute berhasil diterima:', routeData);
+                console.log('Data rute berhasil diterima:', routeData);
 
-        // Cari peta yang sedang terlihat.
-        const containers = [...document.querySelectorAll('[data-leaflet-map]')];
+                // Cari peta yang sedang terlihat.
+                const containers = [
+                    ...document.querySelectorAll('[data-leaflet-map]'),
+                ];
 
-        const visibleContainer = containers.find(
-            (container) => container.getClientRects().length > 0
-        );
+                const visibleContainer = containers.find(
+                    (container) => container.getClientRects().length > 0
+                );
 
-        const activeMap = visibleContainer?._leafletMap;
+                const activeMap = visibleContainer?._leafletMap;
 
-        if (!activeMap) {
-            throw new Error('Peta yang aktif tidak ditemukan.');
-        }
+                if (!activeMap) {
+                    throw new Error('Peta yang aktif tidak ditemukan.');
+                }
 
-        // Pastikan data GeoJSON memiliki fitur rute.
-        if (!routeData.features || routeData.features.length === 0) {
-            throw new Error('Data rute tidak memiliki jalur.');
-        }
+                // Pastikan data GeoJSON memiliki fitur rute.
+                if (!routeData.features || routeData.features.length === 0) {
+                    throw new Error('Data rute tidak memiliki jalur.');
+                }
 
-        // Hapus garis rute sebelumnya jika ada.
-        if (activeMap._walkingRouteLayer) {
-            activeMap.removeLayer(activeMap._walkingRouteLayer);
-        }
+                // Hapus garis rute sebelumnya jika ada.
+                if (activeMap._walkingRouteLayer) {
+                    activeMap.removeLayer(activeMap._walkingRouteLayer);
+                }
 
-        // Gambar garis rute baru.
-        activeMap._walkingRouteLayer = L.geoJSON(routeData, {
-            style: {
-                color: '#2563eb',
-                weight: 6,
-                opacity: 0.85,
-            },
-        }).addTo(activeMap);
+                // Gambar garis rute baru.
+                activeMap._walkingRouteLayer = L.geoJSON(routeData, {
+                    style: {
+                        color: '#2563eb',
+                        weight: 6,
+                        opacity: 0.85,
+                    },
+                }).addTo(activeMap);
 
-        // Arahkan tampilan peta agar seluruh rute terlihat.
-        const routeBounds = activeMap._walkingRouteLayer.getBounds();
+                // Arahkan tampilan peta agar seluruh rute terlihat.
+                const routeBounds = activeMap._walkingRouteLayer.getBounds();
 
-        if (routeBounds.isValid()) {
-            activeMap.fitBounds(routeBounds, {
-                padding: [40, 40],
-            });
-        }
+                if (routeBounds.isValid()) {
+                    activeMap.fitBounds(routeBounds, {
+                        padding: [40, 40],
+                    });
+                }
 
-        console.log('Garis rute berhasil ditampilkan.');
+                console.log('Garis rute berhasil ditampilkan.');
 
-        // Tampilkan ringkasan jarak & waktu dari GraphHopper (jika tersedia).
-        const routeProps = routeData.features[0].properties || {};
-        const distance = routeProps.distance
-            ? `${(routeProps.distance / 1000).toFixed(1)} km`
-            : null;
-        const duration = routeProps.duration
-            ? `${Math.max(1, Math.round(routeProps.duration / 60))} menit`
-            : null;
-        const summary = [distance, duration].filter(Boolean).join(' · ');
+                // Tampilkan ringkasan jarak & waktu dari GraphHopper (jika tersedia).
+                const routeProps = routeData.features[0].properties || {};
+                const distance = routeProps.distance
+                    ? `${(routeProps.distance / 1000).toFixed(1)} km`
+                    : null;
+                const duration = routeProps.duration
+                    ? `${Math.max(1, Math.round(routeProps.duration / 60))} menit`
+                    : null;
+                const summary = [distance, duration]
+                    .filter(Boolean)
+                    .join(' · ');
 
-        alert(
-            summary
-                ? `Rute berhasil ditampilkan (${summary}).`
-                : 'Rute berhasil ditampilkan di peta!'
-        );
+                alert(
+                    summary
+                        ? `Rute berhasil ditampilkan (${summary}).`
+                        : 'Rute berhasil ditampilkan di peta!'
+                );
+            } catch (error) {
+                // Error dari request lama diabaikan jika kampus sudah berganti.
+                if (navigationToken === navigationGeneration) {
+                    console.error('Kesalahan navigasi:', error);
+                    alert(error.message);
+                }
+            } finally {
+                // Selalu lepaskan kunci, baik sukses maupun gagal.
+                navigationRequestInFlight = false;
+                navigationButton.disabled = false;
 
-    } catch (error) {
-        console.error('Kesalahan navigasi:', error);
-        alert(error.message);
-    } finally {
-        navigationButton.disabled = false;
-
-        if (buttonText) {
-            buttonText.textContent = 'Mulai Navigasi';
-        }
-    }
-});
-
+                if (buttonText) {
+                    buttonText.textContent = 'Mulai Navigasi';
+                }
+            }
+        });
+    });
 });
 

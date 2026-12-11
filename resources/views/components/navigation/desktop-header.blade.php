@@ -1,3 +1,4 @@
+@props(['campuses' => null, 'current' => null])
 @php
     $items = collect(config('campusmap.navigation'))->filter(fn ($item) => $item['desktop'] ?? true);
 @endphp
@@ -19,7 +20,7 @@
     </div>
 
     <div class="flex items-center gap-gutter-sm shrink-0">
-        <x-ui.campus-dropdown variant="desktop" />
+        <x-ui.campus-dropdown variant="desktop" :campuses="$campuses" :current="$current" />
         <button type="button" aria-label="Profil pengguna"
                 class="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-primary hover:bg-background">
             <x-ui.icon name="user" class="w-4 h-4" />

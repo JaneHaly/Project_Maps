@@ -1,5 +1,5 @@
 <nav aria-label="Navigasi utama mobile"
-     class="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface/95 backdrop-blur-md border-t border-border px-gutter-sm py-gutter-sm grid grid-cols-3 gap-gutter-xs">
+     class="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-surface/95 backdrop-blur-md border-t border-border px-gutter-sm py-gutter-sm grid grid-cols-3 gap-gutter-xs">
     @foreach (config('campusmap.navigation') as $item)
         @php $active = $item['route'] && request()->routeIs($item['route']); @endphp
         <a href="{{ $item['route'] ? route($item['route']) : '#' }}"
