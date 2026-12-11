@@ -1,5 +1,5 @@
-.bg-before{background-image:url('images/imgbfr.png')}
-.bg-after{background-image:url('images/imgaftr.png')}
+.bg-before{background-image:url('public/images/imgbfr.png')}
+.bg-after{background-image:url('public/images/imgaftr.png')}
 
 /* Animasi panel login tetap bergeser masuk dari kanan */
 @keyframes slide-masuk{from{transform:translateX(100%)}to{transform:translateX(0)}}
