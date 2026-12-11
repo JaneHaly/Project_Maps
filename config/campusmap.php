@@ -12,7 +12,13 @@ return [
 
     'default_campus' => 'Kampus A',
 
-    'campuses' => ['Kampus A', 'Kampus B', 'Kampus C'],
+    // Slug harus konsisten dengan tabel campuses. Struktur ini juga menerima
+    // string nama lama agar pemanggilan config sebelumnya tetap kompatibel.
+    'campuses' => [
+        ['slug' => 'kampus-a', 'name' => 'Kampus A'],
+        ['slug' => 'kampus-b', 'name' => 'Kampus B'],
+        ['slug' => 'kampus-c', 'name' => 'Kampus C'],
+    ],
 
     'map' => [
     'center' => [
@@ -41,7 +47,6 @@ return [
         'fakultas-teknik' => [
             'name'         => 'Fakultas Teknik',
             'campus'       => 'Kampus A',
-            'description'  => 'Gedung perkuliahan, laboratorium teknik, Wi-Fi kampus, dan area parkir terpadu.',
             'badge'        => ['label' => 'Buka', 'variant' => 'success'],
             'facilities'   => [
                 ['icon' => 'bike',      'label' => 'Parkir'],
@@ -63,8 +68,6 @@ return [
         'perpustakaan' => [
             'name'         => 'Danau Unesa Ketintang',
             'campus'       => 'Kampus A',
-            'description'  => 'Ruang baca tenang, coworking space, dan Wi-Fi cepat.',
-            'summary'      => 'Ruang baca tenang, coworking space, dan Wi-Fi cepat.',
             'badge'        => ['label' => 'Indoor', 'variant' => 'accent'],
             'in_sidebar'   => true,
             'lat' =>  -7.314178, 
@@ -78,8 +81,6 @@ return [
         'gedung-a1' => [
             'name'         => 'Gedung A1 · Rektorat',
             'campus'       => 'Kampus A',
-            'description'  => 'Pusat administrasi mahasiswa dan auditorium utama.',
-            'summary'      => 'Pusat administrasi mahasiswa dan auditorium utama.',
             'badge'        => ['label' => 'Indoor', 'variant' => 'accent'],
             'in_sidebar'   => true,
             'lat' => -7.317183, 
@@ -93,8 +94,6 @@ return [
         'food-court' => [
             'name'         => 'Food Court G1',
             'campus'       => 'Kampus A',
-            'description'  => 'Sentra kuliner mahasiswa dengan 12 tenant terjangkau.',
-            'summary'      => '12 tenant makanan & minuman kampus.',
             'badge'        => ['label' => 'Kuliner', 'variant' => 'warning'],
             'in_sidebar'   => true,
             'lat' => -7.314301, 
