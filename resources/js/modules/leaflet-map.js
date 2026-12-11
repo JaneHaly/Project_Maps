@@ -17,6 +17,16 @@ const TONE_COLORS = {
     warning: '#d97706',
     success: '#059669',
 };
+// Label tombol navigasi saat rute belum/tidak aktif.
+const NAVIGATION_LABEL_IDLE = 'Navigation';
+// Label tombol navigasi saat rute sedang aktif.
+const NAVIGATION_LABEL_ACTIVE = 'Stop Navigation';
+
+// Class warna tombol saat navigasi belum/tidak aktif (desain awal).
+const NAVIGATION_BUTTON_IDLE_CLASSES = ['bg-primary', 'hover:bg-primary/90'];
+// Class warna tombol saat navigasi aktif: merah solid #DC2626.
+const NAVIGATION_BUTTON_ACTIVE_CLASSES = ['bg-red-600', 'hover:bg-red-700'];
+
 // Menyimpan lokasi GPS terakhir pengguna.
 let userCurrentLocation = null;
 // Menyimpan gedung yang sedang dipilih pengguna.
@@ -25,6 +35,12 @@ let selectedBuildingId = null;
 let navigationRequestInFlight = false;
 // Menandai generasi navigasi agar hasil lama diabaikan setelah kampus berganti.
 let navigationGeneration = 0;
+// Status navigasi eksplisit: true saat rute aktif dan GPS berkala berjalan.
+let isNavigating = false;
+// ID watchPosition GPS yang sedang aktif (null jika tidak ada).
+let navigationWatchId = null;
+// Mencegah alert error GPS berulang selama satu sesi navigasi.
+let navigationGpsErrorShown = false;
 
 /**
  * Membuat tampilan ikon marker menggunakan Lucide.
@@ -86,6 +102,19 @@ export function initLeafletMap() {
         console.error('Konfigurasi peta tidak ditemukan.');
         return;
     }
+
+    // Pusat peta untuk kampus tertentu. Kampus tanpa entri khusus
+    // (misalnya Kampus A) memakai pusat default dari konfigurasi.
+    const campusCenter = (campusSlug) => {
+        const center =
+            mapConfig.campus_centers?.[campusSlug] ?? mapConfig.center;
+        const lat = Number(center?.lat);
+        const lng = Number(center?.lng);
+
+        return Number.isFinite(lat) && Number.isFinite(lng)
+            ? [lat, lng]
+            : null;
+    };
 
     const containers = document.querySelectorAll('[data-leaflet-map]');
 
@@ -169,8 +198,17 @@ export function initLeafletMap() {
                 }
             });
 
-            // Kampus kosong: biarkan posisi peta apa adanya.
-            if (matchingMarkers.length === 0) return;
+            // Kampus tanpa gedung: pindahkan peta ke pusat kampus yang
+            // dipilih agar Kampus B dan C menampilkan area yang benar.
+            if (matchingMarkers.length === 0) {
+                const center = campusCenter(campusSlug);
+
+                if (center) {
+                    map.setView(center, mapConfig.zoom);
+                }
+
+                return;
+            }
 
             const bounds = L.latLngBounds(
                 matchingMarkers.map((marker) => marker.getLatLng())
@@ -287,8 +325,8 @@ export function initLeafletMap() {
                         const lat = position.coords.latitude;
                         const lng = position.coords.longitude;
 
-                        // Simpan lokasi pengguna agar bisa digunakan fitur navigasi.
-                        userCurrentLocation = L.latLng(lat, lng);
+                        // Simpan lokasi pengguna dan perbarui marker GPS.
+                        applyGpsPositionToMap(map, position);
 
                         console.log('Lokasi GPS tersimpan:', userCurrentLocation);
                         // Pindahkan peta ke posisi pengguna.
@@ -296,54 +334,9 @@ export function initLeafletMap() {
                             animate: true,
                             duration: 1.5,
                         });
-
-                        // Buat titik biru lokasi pengguna.
-                        if (!map._userLocationMarker) {
-                            map._userLocationMarker = L.circleMarker(
-                                [lat, lng],
-                                {
-                                    radius: 9,
-                                    color: '#ffffff',
-                                    weight: 3,
-                                    fillColor: '#2563eb',
-                                    fillOpacity: 1,
-                                }
-                            ).addTo(map);
-                        } else {
-                            map._userLocationMarker.setLatLng([lat, lng]);
-                        }
-
-                        // Tambahkan lingkaran akurasi GPS.
-                        if (!map._userAccuracyCircle) {
-                            map._userAccuracyCircle = L.circle(
-                                [lat, lng],
-                                {
-                                    radius: position.coords.accuracy,
-                                    color: '#2563eb',
-                                    weight: 1,
-                                    fillColor: '#2563eb',
-                                    fillOpacity: 0.1,
-                                }
-                            ).addTo(map);
-                        } else {
-                            map._userAccuracyCircle.setLatLng([lat, lng]);
-                            map._userAccuracyCircle.setRadius(
-                                position.coords.accuracy
-                            );
-                        }
                     },
                     (error) => {
-                        let message = 'Gagal mendapatkan lokasi.';
-
-                        if (error.code === 1) {
-                            message = 'Izin lokasi ditolak. Izinkan akses lokasi di browser.';
-                        } else if (error.code === 2) {
-                            message = 'Lokasi perangkat tidak tersedia.';
-                        } else if (error.code === 3) {
-                            message = 'Permintaan lokasi terlalu lama.';
-                        }
-
-                        alert(message);
+                        alert(geolocationErrorMessage(error));
                     },
                     {
                         enableHighAccuracy: true,
@@ -404,12 +397,181 @@ async function requestWalkingRoute(startLocation, destination) {
 
 
 /**
- * Menghentikan navigasi aktif: hapus garis rute dan pulihkan tombol.
+ * Mengubah label semua tombol navigasi (desktop & mobile) sekaligus.
+ */
+function setNavigationButtonsLabel(label) {
+    document.querySelectorAll('[data-start-navigation]').forEach((button) => {
+        const span = button.querySelector('span');
+
+        if (span) {
+            span.textContent = label;
+        }
+    });
+}
+
+
+/**
+ * Mengubah status aktif/nonaktif semua tombol navigasi sekaligus.
+ */
+function setNavigationButtonsDisabled(disabled) {
+    document.querySelectorAll('[data-start-navigation]').forEach((button) => {
+        button.disabled = disabled;
+    });
+}
+
+
+/**
+ * Mengubah warna semua tombol navigasi sekaligus.
+ * active = true -> merah solid; active = false -> warna desain awal.
+ */
+function setNavigationButtonsColor(active) {
+    document.querySelectorAll('[data-start-navigation]').forEach((button) => {
+        NAVIGATION_BUTTON_IDLE_CLASSES.forEach((className) => {
+            button.classList.toggle(className, !active);
+        });
+
+        NAVIGATION_BUTTON_ACTIVE_CLASSES.forEach((className) => {
+            button.classList.toggle(className, active);
+        });
+    });
+}
+
+
+/**
+ * Pesan error GPS yang ramah untuk pengguna.
+ */
+function geolocationErrorMessage(error) {
+    if (error?.code === 1) {
+        return 'Izin lokasi ditolak. Izinkan akses lokasi di browser.';
+    }
+
+    if (error?.code === 2) {
+        return 'Lokasi perangkat tidak tersedia.';
+    }
+
+    if (error?.code === 3) {
+        return 'Permintaan lokasi terlalu lama.';
+    }
+
+    return 'Gagal mendapatkan lokasi.';
+}
+
+
+/**
+ * Terapkan posisi GPS ke marker dan lingkaran akurasi pada satu peta.
+ * userCurrentLocation selalu diperbarui agar navigasi memakai posisi terbaru.
+ */
+function applyGpsPositionToMap(map, position) {
+    if (!map || !position?.coords) return;
+
+    const lat = Number(position.coords.latitude);
+    const lng = Number(position.coords.longitude);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    const accuracy = Number(position.coords.accuracy);
+    const radius = Number.isFinite(accuracy) ? accuracy : 0;
+
+    userCurrentLocation = L.latLng(lat, lng);
+
+    // Buat atau perbarui titik biru lokasi pengguna.
+    if (!map._userLocationMarker) {
+        map._userLocationMarker = L.circleMarker([lat, lng], {
+            radius: 9,
+            color: '#ffffff',
+            weight: 3,
+            fillColor: '#2563eb',
+            fillOpacity: 1,
+        }).addTo(map);
+    } else {
+        map._userLocationMarker.setLatLng([lat, lng]);
+    }
+
+    // Buat atau perbarui lingkaran akurasi GPS.
+    if (!map._userAccuracyCircle) {
+        map._userAccuracyCircle = L.circle([lat, lng], {
+            radius,
+            color: '#2563eb',
+            weight: 1,
+            fillColor: '#2563eb',
+            fillOpacity: 0.1,
+        }).addTo(map);
+    } else {
+        map._userAccuracyCircle.setLatLng([lat, lng]);
+        map._userAccuracyCircle.setRadius(radius);
+    }
+}
+
+
+/**
+ * Mulai pembaruan GPS berkala selama navigasi aktif.
+ * watchPosition tidak memicu permintaan rute baru; hanya memperbarui marker.
+ */
+function startNavigationWatch(map) {
+    if (!navigator.geolocation) return;
+
+    // Pastikan tidak ada watch ganda.
+    stopNavigationWatch();
+
+    navigationGpsErrorShown = false;
+
+    try {
+        navigationWatchId = navigator.geolocation.watchPosition(
+            (position) => {
+                if (!isNavigating) return;
+
+                applyGpsPositionToMap(map, position);
+            },
+            (error) => {
+                if (!isNavigating) return;
+
+                console.error('Pembaruan GPS navigasi gagal:', error);
+
+                // Tampilkan sekali agar alert tidak berulang setiap update gagal.
+                if (!navigationGpsErrorShown) {
+                    navigationGpsErrorShown = true;
+                    alert(geolocationErrorMessage(error));
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0,
+            }
+        );
+    } catch (error) {
+        console.error('Gagal memulai pembaruan GPS:', error);
+        navigationWatchId = null;
+    }
+}
+
+
+/**
+ * Hentikan pembaruan GPS berkala tanpa menyentuh marker terakhir.
+ */
+function stopNavigationWatch() {
+    if (navigationWatchId === null) return;
+
+    if (navigator.geolocation) {
+        navigator.geolocation.clearWatch(navigationWatchId);
+    }
+
+    navigationWatchId = null;
+}
+
+
+/**
+ * Menghentikan navigasi aktif: hentikan GPS, hapus garis rute, pulihkan tombol.
  * Layer GPS (_userLocationMarker/_userAccuracyCircle) sengaja tidak diubah.
  */
 function stopActiveNavigation() {
     // Hasil request yang masih berjalan tidak boleh menggambar rute baru.
     navigationGeneration += 1;
+
+    // Hentikan pembaruan GPS berkala.
+    stopNavigationWatch();
+
+    isNavigating = false;
 
     document.querySelectorAll('[data-leaflet-map]').forEach((container) => {
         const map = container._leafletMap;
@@ -420,20 +582,14 @@ function stopActiveNavigation() {
         }
     });
 
-    document.querySelectorAll('[data-start-navigation]').forEach((button) => {
-        button.disabled = false;
-
-        const label = button.querySelector('span');
-
-        if (label) {
-            label.textContent = 'Mulai Navigasi';
-        }
-    });
+    setNavigationButtonsDisabled(false);
+    setNavigationButtonsLabel(NAVIGATION_LABEL_IDLE);
+    setNavigationButtonsColor(false);
 }
 
 
 /**
- * Menghubungkan tombol Mulai Navigasi.
+ * Menghubungkan tombol Navigation / Stop Navigation.
  */
 document.addEventListener('DOMContentLoaded', () => {
     const navigationButtons = document.querySelectorAll(
@@ -442,6 +598,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navigationButtons.forEach((navigationButton) => {
         navigationButton.addEventListener('click', async () => {
+            // Saat navigasi aktif, tombol yang sama berfungsi sebagai Stop.
+            if (isNavigating) {
+                stopActiveNavigation();
+                return;
+            }
+
             // Cegah permintaan rute kedua selama permintaan pertama berjalan.
             if (navigationRequestInFlight) {
                 return;
@@ -464,18 +626,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Deklarasikan di luar try agar bisa digunakan di finally.
-            const buttonText = navigationButton.querySelector('span');
             const navigationToken = navigationGeneration;
 
             try {
                 // Kunci bersama: hanya satu permintaan rute pada satu waktu.
                 navigationRequestInFlight = true;
-                navigationButton.disabled = true;
-
-                if (buttonText) {
-                    buttonText.textContent = 'Mencari rute...';
-                }
+                setNavigationButtonsDisabled(true);
+                setNavigationButtonsLabel('Mencari rute...');
 
                 const routeData = await requestWalkingRoute(
                     userCurrentLocation,
@@ -534,6 +691,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 console.log('Garis rute berhasil ditampilkan.');
 
+                // Navigasi aktif: kunci status, ubah label, dan mulai GPS berkala.
+                isNavigating = true;
+                setNavigationButtonsDisabled(false);
+                setNavigationButtonsLabel(NAVIGATION_LABEL_ACTIVE);
+                setNavigationButtonsColor(true);
+                startNavigationWatch(activeMap);
+
                 // Tampilkan ringkasan jarak & waktu dari GraphHopper (jika tersedia).
                 const routeProps = routeData.features[0].properties || {};
                 const distance = routeProps.distance
@@ -560,10 +724,12 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 // Selalu lepaskan kunci, baik sukses maupun gagal.
                 navigationRequestInFlight = false;
-                navigationButton.disabled = false;
 
-                if (buttonText) {
-                    buttonText.textContent = 'Mulai Navigasi';
+                // Jangan menimpa label Stop Navigation saat rute berhasil aktif.
+                if (!isNavigating) {
+                    setNavigationButtonsDisabled(false);
+                    setNavigationButtonsLabel(NAVIGATION_LABEL_IDLE);
+                    setNavigationButtonsColor(false);
                 }
             }
         });

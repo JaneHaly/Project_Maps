@@ -26,6 +26,14 @@ return [
         'lng' => 112.727149,
     ],
 
+    // Pusat peta per kampus (slug mengikuti daftar campuses/tabel campuses).
+    // Kampus A sama dengan 'center' di atas dan tidak boleh diubah.
+    'campus_centers' => [
+        'kampus-a' => ['lat' => -7.313624, 'lng' => 112.727149],
+        'kampus-b' => ['lat' => -7.300694, 'lng' => 112.671949],
+        'kampus-c' => ['lat' => -7.265895, 'lng' => 112.755718],
+    ],
+
     'zoom' => 17,
     'max_zoom' => 19,
 
