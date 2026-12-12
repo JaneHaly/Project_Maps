@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LupaPasswordController;
+use App\Http\Controllers\AuthController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -37,3 +38,22 @@ Route::post('/lupa-sandi/verifikasi-kode',
 Route::get('/ubah-password',
     [LupaPasswordController::class, 'showResetForm']
 )->name('password.reset.form');
+
+
+//Login
+Route::view('/', 'login.index')->name('login'); // resources/views/login.blade.php
+
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('login.attempt');
+
+Route::view('/peta', 'peta')->middleware('auth')->name('peta');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+//register
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('register.store');
