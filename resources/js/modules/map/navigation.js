@@ -243,8 +243,6 @@ export function initNavigation({
                     return;
                 }
 
-                console.log('Data rute berhasil diterima:', routeData);
-
                 // Cari peta yang sedang terlihat.
                 const activeMap = dependencies.getVisibleMap();
 
@@ -279,8 +277,6 @@ export function initNavigation({
                         padding: [40, 40],
                     });
                 }
-
-                console.log('Garis rute berhasil ditampilkan.');
 
                 // Navigasi aktif: kunci status, ubah label, dan mulai GPS berkala.
                 isNavigating = true;

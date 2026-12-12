@@ -10,7 +10,7 @@
             </button>
         </div>
 
-        <x-ui.search-input variant="desktop" data-sidebar-search="true" data-search-input="true" />
+        <x-ui.search-input variant="desktop" data-search-input="true" />
     </div>
 
     {{-- min-h-0 wajib agar flex-1 benar-benar menyusut dan daftar yang scroll,

@@ -20,7 +20,6 @@
         @foreach ($buildings as $building)
             <li>
                 <button type="button"
-                        data-location-item
                         data-sidebar-card
                         data-card-scope="mobile"
                         data-select-building="{{ $building['id'] }}"

@@ -10,7 +10,7 @@
         <div class="hidden md:flex relative flex-none h-[calc(100vh-4rem)] min-h-0 overflow-hidden">
             <x-map.sidebar :buildings="$sidebarBuildings" />
 
-            <main data-map data-zoom-step="0.1" class="relative flex-1 bg-background overflow-hidden">
+            <main class="relative flex-1 bg-background overflow-hidden">
                 {{-- Container peta Leaflet --}}
                 <div
                     data-leaflet-map
@@ -24,11 +24,10 @@
         </div>
 
         {{-- ===== MOBILE (<768px) ===== --}}
-        <main data-map data-zoom-step="0.12" class="md:hidden relative flex-1 min-h-dvh w-full overflow-hidden">
+        <main class="md:hidden relative flex-1 min-h-dvh w-full overflow-hidden">
             {{-- Container peta Leaflet mobile --}}
             <div
                 data-leaflet-map
-                data-map-mobile
                 class="absolute inset-0 z-0"
             ></div>
 

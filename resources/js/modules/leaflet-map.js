@@ -1,17 +1,9 @@
 
-import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet-routing-machine';
-import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
 import { createBuildingLayer } from './map/building-layer';
-import { applyGpsPositionToMap, geolocationErrorMessage, getUserLocation } from './map/geolocation';
+import { applyGpsPositionToMap, geolocationErrorMessage } from './map/geolocation';
 import { createMapInstance } from './map/map-instance';
 import { initNavigation } from './map/navigation';
-
-console.log(
-    'Leaflet Routing Machine tersedia:',
-    Boolean(L.Routing)
-);
 
 // Menyimpan gedung yang sedang dipilih pengguna.
 let selectedBuildingId = null;
@@ -134,7 +126,6 @@ export function initLeafletMap() {
                         // Simpan lokasi pengguna dan perbarui marker GPS.
                         applyGpsPositionToMap(map, position);
 
-                        console.log('Lokasi GPS tersimpan:', getUserLocation());
                         // Pindahkan peta ke posisi pengguna.
                         map.flyTo([lat, lng], 18, {
                             animate: true,
