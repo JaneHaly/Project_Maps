@@ -1,4 +1,3 @@
-//import './bootstrap';
 import { renderIcons } from './lib/icons';
 import { initCampusSelector } from './modules/campus-selector';
 //import { initMapViewport } from './modules/map-viewport';
