@@ -81,6 +81,19 @@ function createBuildingIcon(building, active = false) {
 }
 
 /**
+ * Mengubah placeholder <i data-lucide> di dalam marker menjadi SVG.
+ * Marker yang sedang tidak terpasang di peta tidak punya elemen DOM,
+ * jadi fungsi ini harus dipanggil lagi setelah marker ditambahkan kembali.
+ */
+function renderMarkerIcon(marker) {
+    const element = marker.getElement();
+
+    if (element) {
+        renderIcons(element);
+    }
+}
+
+/**
  * Menginisialisasi peta dan marker gedung.
  */
 export function initLeafletMap() {
@@ -151,13 +164,13 @@ export function initLeafletMap() {
                 {
                     icon: createBuildingIcon(
                         building,
-                        building.id === data.selected_id
+                        building.id === selectedBuildingId
                     ),
                 }
             ).addTo(map);
 
             // Ubah ikon Lucide menjadi SVG.
-            renderIcons(marker.getElement());
+            renderMarkerIcon(marker);
 
             // Klik marker akan memilih gedung.
             marker.on('click', () => {
@@ -193,6 +206,10 @@ export function initLeafletMap() {
                     if (!map.hasLayer(marker)) {
                         map.addLayer(marker);
                     }
+
+                    // addLayer membuat ulang elemen marker dari HTML divIcon,
+                    // sehingga placeholder ikon Lucide perlu dirender lagi.
+                    renderMarkerIcon(marker);
                 } else if (map.hasLayer(marker)) {
                     map.removeLayer(marker);
                 }
@@ -256,11 +273,7 @@ export function initLeafletMap() {
                     );
 
                     // Marker yang sedang difilter tidak punya elemen DOM.
-                    const element = marker.getElement();
-
-                    if (element) {
-                        renderIcons(element);
-                    }
+                    renderMarkerIcon(marker);
                 }
             });
 

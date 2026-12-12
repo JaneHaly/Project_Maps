@@ -11,8 +11,10 @@ import { initSearch } from './modules/search';
 document.addEventListener('DOMContentLoaded', () => {
     initCampusSelector();
     //initMapViewport();
-    initBuildingSelector();
+    // Leaflet lebih dulu agar listener building:selected sudah terpasang
+    // ketika Building Selector mengirim pilihan gedung awal.
     initLeafletMap();
+    initBuildingSelector();
     initSidebar();
     initSearch();
     renderIcons(); // paling akhir: ubah semua <i data-lucide> menjadi SVG
