@@ -57,3 +57,13 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::post('/register', [AuthController::class, 'register'])
     ->middleware(['guest', 'throttle:5,1'])
     ->name('register.store');
+
+//admin
+Route::view('/admin', 'admin')
+    ->middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])
+    ->name('admin.dashboard');
+
+//tambah admin
+Route::post('/admin/users', [\App\Http\Controllers\AdminController::class, 'store'])
+    ->middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])
+    ->name('admin.users.store');

@@ -20,6 +20,10 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate(); // cegah session fixation
 
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
             return redirect()->intended(route('peta'));
         }
 
@@ -32,8 +36,13 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8'],
+            'email'    => ['required', 'email', 'max:255', 'unique:users,email', ],
+            'password' => ['required', 'string', 'min:8' , 'regex:/[0-9]/'],
+        ],[
+            'email.ends_with' => 'Email harus berasal dari domain @mhs.unesa.ac.id atau @unesa.ac.id.',
+            'password.min' => 'Kata sandi harus memiliki minimal 8 karakter.',
+            'password.numeric' => 'Kata sandi harus berupa angka.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         $data['password'] = Hash::make($data['password']);
