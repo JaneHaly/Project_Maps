@@ -211,17 +211,56 @@ class LupaPasswordController extends Controller
         return redirect()->route('password.reset.form');
     }
 
-
     // =====================================
-    // MENAMPILKAN HALAMAN PASSWORD BARU
-    // =====================================
+// MENAMPILKAN HALAMAN UBAH PASSWORD
+// =====================================
 
-    public function showResetForm()
+public function showResetForm()
+{
+    // Mengambil informasi verifikasi dari session
+    $email = session('password_reset_verified_email');
+
+    $verifiedAt = session('password_reset_verified_at');
+
+    // Memeriksa apakah OTP sudah diverifikasi
+    if (
+        !$email ||
+        !$verifiedAt ||
+        now()->timestamp - (int) $verifiedAt > 600
+    ) {
+        session()->forget([
+            'password_reset_email',
+            'password_reset_verified_email',
+            'password_reset_verified_at'
+        ]);
+
+        return redirect()
+            ->route('password.forgot')
+            ->withErrors([
+                'email' => 'Sesi verifikasi berakhir. Silakan ulangi pemulihan akun.'
+            ]);
+    }
+
+    // Memeriksa catatan OTP di database
+    $otpRecord = PasswordResetOtp::where('email', $email)
+        ->whereNotNull('verified_at')
+        ->first();
+
+    if (!$otpRecord) {
+        return redirect()->route('password.forgot');
+    }
+
+    // Menampilkan halaman ubah password
+    return view('lupapassword.reset-password');
+}
+
+    public function updatePassword(Request $request)
     {
+        // Mengambil informasi verifikasi dari session
         $email = session('password_reset_verified_email');
         $verifiedAt = session('password_reset_verified_at');
 
-        // Memeriksa status verifikasi
+        // Memastikan OTP sudah diverifikasi
         if (
             !$email ||
             !$verifiedAt ||
@@ -235,19 +274,68 @@ class LupaPasswordController extends Controller
             return redirect()
                 ->route('password.forgot')
                 ->withErrors([
-                    'email' => 'Sesi verifikasi berakhir. Silakan ulangi proses pemulihan akun.'
+                    'email' => 'Sesi verifikasi sudah berakhir. Silakan ulangi pemulihan akun.'
                 ]);
         }
 
-        // Memastikan OTP benar-benar sudah diverifikasi
-        $record = PasswordResetOtp::where('email', $email)
+        // Memvalidasi password baru
+        $validated = $request->validate([
+            'password' => [
+                'required',
+                'string',
+                'min:6',
+                'regex:/[0-9]/',
+                'confirmed'
+            ]
+        ]);
+
+        // Memastikan OTP memang sudah diverifikasi
+        $otpRecord = PasswordResetOtp::where('email', $email)
             ->whereNotNull('verified_at')
             ->first();
 
-        if (!$record) {
-            return redirect()->route('password.forgot');
+        if (!$otpRecord) {
+            return redirect()
+                ->route('password.forgot')
+                ->withErrors([
+                    'email' => 'Verifikasi akun tidak ditemukan.'
+                ]);
         }
 
-        return view('lupapassword.reset-password');
+        // Mencari akun mahasiswa
+        $user = User::where('email', $email)->first();
+
+        if (!$user) {
+            return redirect()
+                ->route('password.forgot')
+                ->withErrors([
+                    'email' => 'Akun tidak ditemukan.'
+                ]);
+        }
+
+        // Menyimpan password baru
+        // Model User sudah menggunakan cast hashed
+        $user->password = $validated['password'];
+        $user->save();
+
+        // Menghapus OTP yang sudah digunakan
+        $otpRecord->delete();
+
+        // Menghapus session pemulihan password
+        session()->forget([
+            'password_reset_email',
+            'password_reset_verified_email',
+            'password_reset_verified_at'
+        ]);
+
+        // Memperbarui session ID
+        $request->session()->regenerate();
+
+        // Kembali ke halaman login
+        return redirect()
+            ->route('login')
+            ->with('status', 'Password berhasil diperbarui. Silakan masuk menggunakan password baru.');
     }
+
+    
 }

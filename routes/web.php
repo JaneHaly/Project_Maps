@@ -14,11 +14,6 @@ Route::get('/login', function () {
     return view('login.index');
 })->name('login');
 
-
-// =====================================
-// LUPA PASSWORD
-// =====================================
-
 // Menampilkan halaman Lupa Password
 Route::get('/lupa-sandi',
     [LupaPasswordController::class, 'index']
@@ -39,6 +34,10 @@ Route::get('/ubah-password',
     [LupaPasswordController::class, 'showResetForm']
 )->name('password.reset.form');
 
+// Memproses perubahan password
+Route::post('/ubah-password',
+    [LupaPasswordController::class, 'updatePassword']
+)->name('password.update');
 
 //Login
 Route::view('/', 'login.index')->name('login'); // resources/views/login.blade.php

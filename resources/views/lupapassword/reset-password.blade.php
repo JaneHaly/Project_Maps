@@ -27,7 +27,12 @@
         </div>
 
         
-<form id="reset-password-form">
+<form id="reset-password-form"
+    Method="POST"
+    action="{{ route('password.update') }}">
+
+    @csrf
+    
 
     <div class="password-section">
 
@@ -75,7 +80,7 @@
             aria-live="polite">
         </div>
 
-        <button type="button" class="btn-ubah">
+        <button type="submit" class="btn-ubah">
             Ubah Password
         </button>
 
