@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LupaPasswordController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -66,3 +67,11 @@ Route::view('/admin', 'admin')
 Route::post('/admin/users', [\App\Http\Controllers\AdminController::class, 'store'])
     ->middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])
     ->name('admin.users.store');
+
+Route::get('/profile', [ProfileController::class, 'index'])
+    ->middleware('auth')
+    ->name('profile.index');
+
+Route::put('/profile', [ProfileController::class, 'update'])
+    ->middleware('auth')
+    ->name('profile.update');
