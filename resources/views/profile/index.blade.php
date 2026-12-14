@@ -339,7 +339,7 @@
             rgba(10, 30, 55, 0.45),
             rgba(10, 30, 55, 0.55)
         ),
-        url('/images/gedung-kampus.webp');
+        url('/images/gedung-kampus.webp'); 
 
     background-size: cover;
     background-position: center 55%;
