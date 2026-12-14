@@ -1,5 +1,14 @@
 /* CSS tambahan untuk halaman Admin Gedung.
    Utilitas layout dan komponen utama tetap menggunakan class Tailwind di Blade. */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    [hidden] { display: none !important; }
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+[hidden] {
+    display: none !important;
+}
