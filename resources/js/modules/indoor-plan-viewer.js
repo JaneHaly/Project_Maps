@@ -5,6 +5,41 @@ const ZOOM_STEP = 0.25;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
 /**
+ * Tampilkan elemen lantai di dalam selector tanpa menggeser halaman.
+ * Hanya scrollTop container selector yang diubah.
+ */
+function revealFloor(selector, floor) {
+    if (!selector || !floor) return;
+
+    const visibleTop = selector.scrollTop;
+    const visibleBottom = visibleTop + selector.clientHeight;
+    const floorTop = floor.offsetTop;
+    const floorBottom = floorTop + floor.offsetHeight;
+    const breathingRoom = 4;
+
+    if (floorTop < visibleTop) {
+        selector.scrollTop = Math.max(0, floorTop - breathingRoom);
+        return;
+    }
+
+    if (floorBottom > visibleBottom) {
+        selector.scrollTop = floorBottom - selector.clientHeight + breathingRoom;
+    }
+}
+
+/**
+ * Geser selector agar lantai aktif terlihat saat halaman dimuat.
+ */
+function scrollActiveFloorIntoView(selector) {
+    if (!selector) return;
+
+    const activeFloor = selector.querySelector('[data-floor-active="true"]');
+    if (!activeFloor) return;
+
+    revealFloor(selector, activeFloor);
+}
+
+/**
  * Zoom dan pan gambar denah Indoor Explorer.
  *
  * Hanya elemen gambar yang di-transform; ukuran panel dan layout halaman
@@ -19,6 +54,7 @@ export function initIndoorPlanViewer() {
     const zoomInButton = stage.querySelector('[data-indoor-zoom="in"]');
     const zoomOutButton = stage.querySelector('[data-indoor-zoom="out"]');
     const errorMessage = stage.querySelector('[data-indoor-plan-error]');
+    const floorSelector = stage.querySelector('[data-indoor-floor-selector]');
 
     if (!viewport || !image || !zoomInButton || !zoomOutButton) return;
 
@@ -250,4 +286,20 @@ export function initIndoorPlanViewer() {
             reset();
         }).observe(stage, { attributes: true, attributeFilter: ['data-indoor-plan-key'] });
     }
+
+    // Selector lantai dapat di-scroll bila tombolnya tidak muat. Hanya
+    // scrollTop selector yang diubah; halaman dan viewport denah tidak ikut.
+    const revealActiveFloor = () => scrollActiveFloorIntoView(floorSelector);
+
+    revealActiveFloor();
+    window.requestAnimationFrame(revealActiveFloor);
+    window.addEventListener('resize', revealActiveFloor);
+
+    floorSelector?.addEventListener('focusin', (event) => {
+        const target = event.target instanceof Element ? event.target.closest('a') : null;
+
+        if (target && floorSelector.contains(target)) {
+            revealFloor(floorSelector, target);
+        }
+    });
 }

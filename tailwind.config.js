@@ -12,6 +12,13 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      // Breakpoint berbasis tinggi viewport untuk Compact Layout Indoor Explorer
+      // (Stage 4F). Tidak mengubah breakpoint lebar yang sudah ada.
+      screens: {
+        'short': { raw: '(max-height: 520px)' },
+        'short-mobile': { raw: '(max-width: 767px) and (max-height: 520px)' },
+        'tiny': { raw: '(max-width: 767px) and (max-height: 420px)' },
+      },
       colors: {
         'primary': '#172D4D',
         'on-primary': '#FFFFFF',

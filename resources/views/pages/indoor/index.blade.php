@@ -13,7 +13,7 @@
 
 <x-layouts.app title="CampusMap - Indoor Explorer">
 
-    <div class="flex min-h-screen flex-col bg-background md:h-screen md:overflow-hidden"
+    <div class="flex min-h-dvh flex-col bg-background md:h-dvh md:min-h-0 md:overflow-hidden"
          data-indoor-page
          data-indoor-campus="{{ $campusSlug }}">
 
@@ -26,10 +26,12 @@
             <x-ui.campus-dropdown variant="mobile" :campuses="$campuses" :current="$activeCampus" />
         </header>
 
-        <div class="flex min-h-0 flex-1 flex-col pb-[88px] md:flex-row md:pb-0">
+        {{-- Padding bawah hanya untuk mobile: ruang bottom navigation (64px)
+             + safe area + jarak aman. Pada md ke atas bottom nav disembunyikan. --}}
+        <div class="flex min-h-0 flex-1 flex-col pb-[calc(64px+env(safe-area-inset-bottom)+12px)] short-mobile:pb-[calc(64px+env(safe-area-inset-bottom)+4px)] md:pb-0 lg:flex-row">
 
-            {{-- Sidebar (desktop/tablet): informasi gedung dan daftar gedung. --}}
-            <aside class="hidden w-[320px] shrink-0 flex-col border-r border-border bg-surface md:flex lg:w-[360px]">
+            {{-- Sidebar (desktop): informasi gedung dan daftar gedung. --}}
+            <aside class="hidden w-[320px] shrink-0 flex-col border-r border-border bg-surface lg:flex lg:w-[360px]">
                 <div class="flex flex-col gap-gutter-md border-b border-border p-gutter-lg">
                     <div class="flex flex-col gap-gutter-xs">
                         <h1 class="font-title text-title-lg text-on-surface">Indoor Explorer</h1>
@@ -69,15 +71,16 @@
                 </div>
             </aside>
 
-            {{-- Panel mobile: dropdown gedung dan informasi gedung terpilih. --}}
-            <section class="flex flex-col gap-gutter-md px-page-margin pt-gutter-md md:hidden">
-                <div class="flex items-center justify-between gap-gutter-sm">
+            {{-- Panel mobile/tablet: dropdown gedung dan informasi gedung terpilih.
+                 Dipakai sampai lg agar area denah di 768-1023px tidak menyempit. --}}
+            <section class="flex flex-col gap-gutter-md px-page-margin pt-gutter-md short-mobile:gap-gutter-sm short-mobile:pt-gutter-sm lg:hidden">
+                <div class="flex items-center justify-between gap-gutter-sm tiny:hidden">
                     <h1 class="font-title text-title-lg text-on-surface">Indoor Explorer</h1>
                     <span class="text-body-sm text-on-surface-muted">{{ $activeCampus['name'] ?? '' }}</span>
                 </div>
 
                 <details class="relative">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-sm rounded-md border border-border bg-surface px-gutter-md py-gutter-sm [&::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-sm rounded-md border border-border bg-surface px-gutter-md py-gutter-sm short-mobile:py-gutter-xs [&::-webkit-details-marker]:hidden">
                         <span class="flex min-w-0 items-center gap-gutter-sm">
                             <x-ui.icon name="building-2" class="h-4 w-4 shrink-0 text-accent" />
                             <span class="truncate font-label text-label-md text-on-surface">
@@ -104,17 +107,17 @@
                     </div>
                 </details>
 
-                <x-indoor.building-info :building="$selectedBuilding" :campus="$activeCampus" />
+                <x-indoor.building-info class="tiny:hidden" :building="$selectedBuilding" :campus="$activeCampus" />
             </section>
 
             {{-- Area utama denah lantai. --}}
-            <main class="flex min-h-0 flex-1 flex-col gap-gutter-md p-page-margin pt-gutter-md md:p-gutter-lg">
+            <main class="flex min-h-0 flex-1 flex-col gap-gutter-md p-page-margin pt-gutter-md short-mobile:p-gutter-sm short-mobile:pt-gutter-sm md:p-gutter-lg">
                 <x-indoor.plan-viewer
                     :selected-building="$selectedBuilding"
                     :selected-floor="$selectedFloorNumber"
                     :campus-slug="$campusSlug"
                     :empty-message="$emptyMessage"
-                    class="h-[380px] md:h-auto md:flex-1" />
+                    class="flex-1" />
             </main>
         </div>
 

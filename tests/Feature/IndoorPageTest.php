@@ -350,6 +350,34 @@ class IndoorPageTest extends TestCase
         $response->assertDontSee('Zoom tersedia pada tahap berikutnya');
     }
 
+    public function test_floor_selector_renders_only_existing_floors_for_many_floors(): void
+    {
+        $campus = $this->makeCampus('kampus-a', 'Kampus A');
+        $building = $this->makeBuilding($campus, 'gedung-a', 'Gedung A');
+
+        $floorNumbers = [1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 14, 15];
+
+        foreach ($floorNumbers as $number) {
+            $this->makeFloor($building, $number);
+        }
+
+        $response = $this->get('/indoor?campus=kampus-a&building=gedung-a&floor=9');
+
+        $response->assertOk();
+        $response->assertSee('data-indoor-floor-selector', false);
+        $response->assertSee('overflow-y-auto', false);
+        $response->assertSee('overscroll-contain', false);
+
+        foreach ($floorNumbers as $number) {
+            $response->assertSee('aria-label="Lantai '.$number.'"', false);
+        }
+
+        $response->assertDontSee('aria-label="Lantai 4"', false);
+        $response->assertDontSee('aria-label="Lantai 7"', false);
+        $response->assertDontSee('aria-label="Lantai 13"', false);
+        $response->assertSee('data-floor-active="true"', false);
+    }
+
     public function test_indoor_page_rejects_building_from_another_campus(): void
     {
         $campusA = $this->makeCampus('kampus-a', 'Kampus A');
