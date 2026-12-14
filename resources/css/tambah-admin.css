@@ -1,0 +1,16 @@
+.bg-rektorat {
+  background-image: linear-gradient(rgba(31, 54, 86, 0.25), rgba(31, 54, 86, 0.25)), url('../images/rektorat.png');
+}
+
+@keyframes muncul-halus {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.kartu-admin {
+  animation: muncul-halus 0.5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kartu-admin { animation: none; }
+}

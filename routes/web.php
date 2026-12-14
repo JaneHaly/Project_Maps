@@ -58,7 +58,12 @@ Route::middleware(['auth', AdminMiddleware::class])->group(function () {
 });
 
 Route::middleware(['auth', AdminMiddleware::class, TwoFactorMiddleware::class])->group(function () {
-    Route::view('/admin', 'admin')->name('admin.dashboard');
+    Route::view('/admin', 'admin.gedung.index')->name('admin.dashboard');
+
+    Route::view('/admin/tambah-admin', 'admin.tambah-admin.index')
+        ->name('tambah-admin.index');
+
+
     Route::post('/admin/users', [AdminController::class, 'store'])
         ->name('admin.users.store');
 });

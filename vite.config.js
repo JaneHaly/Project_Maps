@@ -9,7 +9,9 @@ export default defineConfig({
             input: ['resources/css/app.css', 
                     'resources/js/app.js',
                     'resources/js/login.js',
-                    'resources/css/login.css',],
+                    'resources/css/login.css',
+                    'resources/js/tambah-admin.js',
+                    'resources/css/tambah-admin.css',],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
