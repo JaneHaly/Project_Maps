@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Building;
 use App\Models\Campus;
 use App\Models\FloorPlan;
+use App\Services\FloorPlanImageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,6 +13,10 @@ use Illuminate\Support\Collection;
 
 class IndoorController extends Controller
 {
+    public function __construct(private readonly FloorPlanImageService $floorPlanImages)
+    {
+    }
+
     /**
      * Siapkan data halaman Indoor Explorer.
      *
@@ -145,7 +150,7 @@ class IndoorController extends Controller
                     'floor_number' => $floor->floor_number,
                     'name' => $floor->name,
                     'image_path' => $floor->image_path,
-                    'image_url' => asset($floor->image_path),
+                    'image_url' => $this->floorPlanImages->url($floor->image_path),
                 ])
                 ->values()
                 ->all(),

@@ -4,7 +4,7 @@ import {
     Layers, Utensils, MapPin, ChevronDown, User,
     PanelLeftClose, PanelLeftOpen, Search, Bike, Wifi, MoonStar, Bath,
     DoorOpen, Navigation, Plus, Minus, LocateFixed, GraduationCap,
-    Building2, ParkingCircle, Waves, LayoutDashboard,
+    Building2, ParkingCircle, Waves, LayoutDashboard, Eye, Pencil, Trash2,
 } from 'lucide';
 
 // Hanya ikon yang dipakai yang ikut di-bundle (lebih ringan).
@@ -14,7 +14,7 @@ const icons = {
     Layers, Utensils, MapPin, ChevronDown, User,
     PanelLeftClose, PanelLeftOpen, Search, Bike, Wifi, MoonStar, Bath,
     DoorOpen, Navigation, Plus, Minus, LocateFixed, GraduationCap,
-    Building2, ParkingCircle, Waves, LayoutDashboard,
+    Building2, ParkingCircle, Waves, LayoutDashboard, Eye, Pencil, Trash2,
 };
 
 export function renderIcons(root = document.body) {
