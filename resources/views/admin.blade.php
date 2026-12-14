@@ -12,7 +12,7 @@
         <p><strong>Simpan recovery code ini. Hanya ditampilkan sekali:</strong></p>
         <pre>{{ implode("\n", session('recovery_codes')) }}</pre>
     @endif
-
+<a href="{{ route('profile.index') }}">Profile</a>
     <h2>Tambah Admin</h2>
     @if (session('status')) <p>{{ session('status') }}</p> @endif
     @if ($errors->any()) <p>{{ $errors->first() }}</p> @endif

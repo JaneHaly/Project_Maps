@@ -24,7 +24,7 @@
                 style="background-image: linear-gradient(rgba(10,30,55,0.30), rgba(10,30,55,0.40)), url('/images/banner-unesa.jpg');">
 
                 <h1 class="absolute left-5 top-5 text-[22px] font-bold md:left-[30px] md:top-[25px] md:text-[25px]">
-                    Profile
+                    
                 </h1>
 
                 <div class="hero-content absolute bottom-[-175px] left-1/2 z-10 flex w-full -translate-x-1/2 flex-col items-center gap-3 text-center transition-all duration-500">
