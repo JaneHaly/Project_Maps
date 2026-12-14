@@ -8,6 +8,7 @@ use App\Models\Facility;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -19,6 +20,12 @@ use Illuminate\Support\Str;
  */
 class BuildingService
 {
+    /** Path placeholder foto gedung (relatif dari public). */
+    public const PHOTO_PLACEHOLDER = 'images/buildings/placeholder.svg';
+
+    /** Folder foto gedung baru pada disk public. */
+    public const STORAGE_PHOTO_DIRECTORY = 'building-photos';
+
     /** Cache hasil all() untuk instance service ini. */
     protected ?Collection $resolvedBuildings = null;
 
@@ -255,17 +262,40 @@ class BuildingService
     }
 
     /**
+     * URL foto gedung terpusat untuk data lama maupun baru.
+     *
+     * Foto lama tersimpan langsung di public (misalnya
+     * "images/buildings/fakultas-teknik.jpg") sehingga memakai asset().
+     * Foto baru dari Admin tersimpan pada disk public di folder
+     * "building-photos/" sehingga memakai URL disk tersebut.
+     */
+    public function photoUrlFromPath(?string $path): string
+    {
+        $path = $path !== null ? ltrim(trim($path), '/') : '';
+
+        if ($path === '') {
+            return asset(self::PHOTO_PLACEHOLDER);
+        }
+
+        if (str_starts_with($path, self::STORAGE_PHOTO_DIRECTORY . '/')) {
+            return Storage::disk('public')->exists($path)
+                ? Storage::disk('public')->url($path)
+                : asset(self::PHOTO_PLACEHOLDER);
+        }
+
+        return is_file(public_path($path))
+            ? asset($path)
+            : asset(self::PHOTO_PLACEHOLDER);
+    }
+
+    /**
      * photo_path sudah berupa path relatif lengkap dari public, misalnya
-     * "images/buildings/fakultas-teknik.jpg", sehingga tidak boleh diberi
-     * prefix images/buildings/ lagi.
+     * "images/buildings/fakultas-teknik.jpg", atau path disk public untuk
+     * foto baru. Resolusi URL dilakukan di photoUrlFromPath().
      */
     protected function photoUrl(Building $building): string
     {
-        if ($building->photo_path) {
-            return asset($building->photo_path);
-        }
-
-        return asset('images/buildings/placeholder.svg');
+        return $this->photoUrlFromPath($building->photo_path);
     }
 
     protected function present(string $id, array $b): array

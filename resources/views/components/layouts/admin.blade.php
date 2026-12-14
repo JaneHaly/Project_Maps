@@ -6,14 +6,15 @@
 
 @php
     $adminNav = [
-        ['label' => 'Dashboard',    'route' => 'admin.dashboard',        'icon' => 'layout-dashboard', 'hint' => 'Ringkasan area admin'],
-        ['label' => 'Kampus',       'route' => 'admin.campuses.index',   'icon' => 'graduation-cap',   'hint' => 'Data kampus (baca saja)'],
-        ['label' => 'Gedung',       'route' => 'admin.buildings.index',   'icon' => 'building-2',       'hint' => 'Kelola data gedung'],
-        ['label' => 'Fasilitas',    'route' => 'admin.facilities.index',  'icon' => 'wifi',             'hint' => 'Fasilitas per gedung'],
-        ['label' => 'Denah Lantai', 'route' => 'admin.floor-plans.index', 'icon' => 'layers',           'hint' => 'Denah per lantai gedung'],
+        ['label' => 'Dashboard',    'route' => 'admin.dashboard',        'match' => 'admin.dashboard',      'icon' => 'layout-dashboard', 'hint' => 'Ringkasan area admin'],
+        ['label' => 'Kampus',       'route' => 'admin.campuses.index',   'match' => 'admin.campuses.*',     'icon' => 'graduation-cap',   'hint' => 'Data kampus (baca saja)'],
+        ['label' => 'Gedung',       'route' => 'admin.buildings.index',   'match' => 'admin.buildings.*',    'icon' => 'building-2',       'hint' => 'Kelola data gedung'],
+        ['label' => 'Fasilitas',    'route' => 'admin.facilities.index',  'match' => 'admin.facilities.*',   'icon' => 'wifi',             'hint' => 'Fasilitas per gedung'],
+        ['label' => 'Denah Lantai', 'route' => 'admin.floor-plans.index', 'match' => 'admin.floor-plans.*',  'icon' => 'layers',           'hint' => 'Denah per lantai gedung'],
     ];
 
-    $isActive = fn (array $item) => request()->routeIs($item['route']);
+    // Wildcard agar menu induk tetap aktif pada halaman turunannya.
+    $isActive = fn (array $item) => request()->routeIs($item['match'] ?? $item['route']);
     $itemClass = fn (bool $active) => 'flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change '
         . ($active ? 'bg-accent-container text-on-accent-container' : 'text-on-surface hover:bg-background');
 @endphp
@@ -100,6 +101,20 @@
                             @if ($description)
                                 <p class="text-body-md text-on-surface-muted">{{ $description }}</p>
                             @endif
+                        </div>
+                    @endif
+
+                    @if (session('status'))
+                        <div role="status"
+                             class="rounded-md border border-success/30 bg-success-container px-gutter-md py-gutter-sm text-body-sm text-on-success-container">
+                            {{ session('status') }}
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div role="alert"
+                             class="rounded-md border border-error/30 bg-error-container px-gutter-md py-gutter-sm text-body-sm text-on-error-container">
+                            {{ session('error') }}
                         </div>
                     @endif
 
