@@ -195,10 +195,10 @@
         </a>
     @else
         <a
-            href="{{ route('peta') }}"
+            href="{{ route('map') }}"
             class="text-center text-sm font-bold text-[#315a91] hover:underline"
         >
-            ← Kembali ke Peta Kampus
+            ← Kembali ke map Kampus
         </a>
     @endif
 

@@ -24,7 +24,7 @@ class AuthController extends Controller
                 return redirect()->route('admin.dashboard');
             }
 
-            return redirect()->intended(route('peta'));
+            return redirect()->intended(route('map'));
         }
 
         return back()
@@ -50,7 +50,7 @@ class AuthController extends Controller
         Auth::login(User::create($data), true);
         $request->session()->regenerate();
 
-        return redirect()->route('peta');
+        return redirect()->route('map');
     }
 
     public function logout(Request $request)
