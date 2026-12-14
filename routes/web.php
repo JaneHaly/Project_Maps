@@ -1,77 +1,70 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LupaPasswordController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LupaPasswordController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TwoFactorController;
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\TwoFactorMiddleware;
+use Illuminate\Support\Facades\Route;
 
-// Halaman utama
+// Halaman utama + login (resources/views/login/index.blade.php)
 Route::get('/', function () {
-    return view('login.index');
-});
+    if (auth()->check()) {
+        return redirect()->route(auth()->user()->role === 'admin' ? 'admin.dashboard' : 'peta');
+    }
 
-// Halaman Login
-Route::get('/login', function () {
     return view('login.index');
 })->name('login');
 
-// Menampilkan halaman Lupa Password
-Route::get('/lupa-sandi',
-    [LupaPasswordController::class, 'index']
-)->name('password.forgot');
-
-// Mengirim kode OTP melalui email
-Route::post('/lupa-sandi/kirim-kode',
-    [LupaPasswordController::class, 'sendOtp']
-)->name('password.send-otp');
-
-// Memverifikasi kode OTP
-Route::post('/lupa-sandi/verifikasi-kode',
-    [LupaPasswordController::class, 'verifyOtp']
-)->name('password.verify-otp');
-
-// Menampilkan halaman Ubah Password setelah OTP terverifikasi
-Route::get('/ubah-password',
-    [LupaPasswordController::class, 'showResetForm']
-)->name('password.reset.form');
-
-// Memproses perubahan password
-Route::post('/ubah-password',
-    [LupaPasswordController::class, 'updatePassword']
-)->name('password.update');
-
-//Login
-Route::view('/', 'login.index')->name('login'); // resources/views/login.blade.php
-
+// Login, register, logout
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware(['guest', 'throttle:5,1'])
     ->name('login.attempt');
 
-Route::view('/peta', 'peta')->middleware('auth')->name('peta');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('register.store');
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-//register
-Route::post('/register', [AuthController::class, 'register'])
-    ->middleware(['guest', 'throttle:5,1'])
-    ->name('register.store');
+// Lupa password
+Route::get('/lupa-sandi', [LupaPasswordController::class, 'index'])
+    ->name('password.forgot');
+Route::post('/lupa-sandi/kirim-kode', [LupaPasswordController::class, 'sendOtp'])
+    ->middleware('throttle:3,1')
+    ->name('password.send-otp');
+Route::post('/lupa-sandi/verifikasi-kode', [LupaPasswordController::class, 'verifyOtp'])
+    ->middleware('throttle:5,1')
+    ->name('password.verify-otp');
+Route::get('/ubah-password', [LupaPasswordController::class, 'showResetForm'])
+    ->name('password.reset.form');
+Route::post('/ubah-password', [LupaPasswordController::class, 'updatePassword'])
+    ->name('password.update');
 
-//admin
-Route::view('/admin', 'admin')
-    ->middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])
-    ->name('admin.dashboard');
+// Pengguna yang sudah login
+Route::view('/peta', 'peta')->middleware('auth')->name('peta');
 
-//tambah admin
-Route::post('/admin/users', [\App\Http\Controllers\AdminController::class, 'store'])
-    ->middleware(['auth', \App\Http\Middleware\AdminMiddleware::class])
-    ->name('admin.users.store');
+// Khusus admin
+// Verifikasi Google Authenticator
+Route::middleware(['auth', AdminMiddleware::class])->group(function () {
+    Route::get('/2fa', [TwoFactorController::class, 'show'])->name('2fa.show');
+    Route::post('/2fa', [TwoFactorController::class, 'verify'])
+        ->middleware('throttle:5,1')
+        ->name('2fa.verify');
+});
 
-Route::get('/profile', [ProfileController::class, 'index'])
-    ->middleware('auth')
-    ->name('profile.index');
+Route::middleware(['auth', AdminMiddleware::class, TwoFactorMiddleware::class])->group(function () {
+    Route::view('/admin', 'admin')->name('admin.dashboard');
+    Route::post('/admin/users', [AdminController::class, 'store'])
+        ->name('admin.users.store');
+});
 
-Route::put('/profile', [ProfileController::class, 'update'])
-    ->middleware('auth')
-    ->name('profile.update');
+// Profil pengguna
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});

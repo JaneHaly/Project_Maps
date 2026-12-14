@@ -17,7 +17,7 @@ class AuthController extends Controller
         ]);
 
         // Auth::attempt mencocokkan password dengan hash bcrypt di tabel users
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, true)) {
             $request->session()->regenerate(); // cegah session fixation
 
             if (Auth::user()->role === 'admin') {
@@ -47,7 +47,7 @@ class AuthController extends Controller
 
         $data['password'] = Hash::make($data['password']);
 
-        Auth::login(User::create($data));
+        Auth::login(User::create($data), true);
         $request->session()->regenerate();
 
         return redirect()->route('peta');
