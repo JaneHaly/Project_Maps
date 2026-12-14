@@ -45,7 +45,7 @@ return [
     // route = nama route Laravel. null = halaman belum dibuat (link jadi "#").
     'navigation' => [
         ['label' => 'Map',             'mobile_label' => 'Map',        'icon' => 'map',      'route' => 'map'],
-        ['label' => 'Indoor Explorer', 'mobile_label' => 'Indoor',     'icon' => 'layers',   'route' => null],
+        ['label' => 'Indoor Explorer', 'mobile_label' => 'Indoor',     'icon' => 'layers',   'route' => 'indoor'],
         ['label' => 'Profile',         'mobile_label' => 'Profile',    'icon' => 'user',     'route' => null, 'desktop' => false],
     ],
 
