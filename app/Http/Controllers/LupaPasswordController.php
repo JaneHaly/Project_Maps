@@ -29,12 +29,11 @@ class LupaPasswordController extends Controller
 
     public function sendOtp(Request $request)
     {
-        // Memeriksa format email mahasiswa
+        // Memeriksa format email
         $validated = $request->validate([
             'email' => [
                 'required',
                 'email',
-                'regex:/^[A-Z0-9._%+\-]+@mhs\.unesa\.ac\.id$/i'
             ]
         ]);
 

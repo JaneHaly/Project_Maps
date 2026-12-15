@@ -42,7 +42,5 @@
         </div>
     </section>
 
-    <p class="rounded-md bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface-muted">
-        Catatan: halaman admin belum dilindungi middleware role. Integrasi autentikasi admin akan dilakukan pada tahap berikutnya.
-    </p>
+
 </x-layouts.admin>
