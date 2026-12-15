@@ -79,7 +79,7 @@
           <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror
         <label class="block">Email
-          <input id="email" name="email" value="{{ old('email') }}" type="email" required autocomplete="email" placeholder="Nama@mhs.unesa.ac.id" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
+          <input id="email" name="email" value="{{ old('email') }}" type="email" required autocomplete="email" placeholder="Nama@gmail.com" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
         </label>
         <label class="mt-4 block">Kata Sandi
           <input name="password" type="password" required autocomplete="current-password" placeholder="Masukan Kata Sandi" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
@@ -117,8 +117,8 @@
         <label class="block">Nama Lengkap
           <input id="reg-nama" name="name" value="{{ old('name') }}" type="text" required autocomplete="name" placeholder="Nama Mahasiswa / Dosen" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
         </label>
-        <label class="mt-3 block">Email UNESA
-          <input name="email" value="{{ old('email') }}" type="email" required autocomplete="email" placeholder="Nama@mhs.unesa.ac.id" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
+        <label class="mt-3 block">Email
+          <input name="email" value="{{ old('email') }}" type="email" required autocomplete="email" placeholder="Nama@gmail.com" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
         </label>
         <label class="mt-3 block">Kata Sandi
           <input name="password" type="password" required autocomplete="new-password" placeholder="Minimal 8 karakter" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
