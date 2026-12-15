@@ -186,6 +186,19 @@
         Edit Profil
     </button>
 
+    <!-- TOMBOL LOGOUT -->
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+
+        <button
+            type="submit"
+            class="rounded-lg bg-red-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
+        >
+            Logout
+        </button>
+    </form>
+
+    
     @if ($user->role === 'admin')
         <a
             href="{{ route('admin.dashboard') }}"
@@ -203,6 +216,7 @@
     @endif
 
 </div>
+
 
 
 
