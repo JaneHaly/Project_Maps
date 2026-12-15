@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BuildingController;
 use App\Http\Controllers\Admin\CampusController;
 use App\Http\Controllers\Admin\FacilityController;
@@ -17,6 +18,8 @@ Route::get('/indoor', [IndoorController::class, 'index'])->name('indoor');
 // Belum memakai middleware role/admin; integrasi menunggu autentikasi admin.
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::view('/', 'pages.admin.dashboard')->name('dashboard');
+    Route::get('/tambah-admin', [AdminUserController::class, 'create'])->name('users.create');
+    Route::post('/tambah-admin', [AdminUserController::class, 'store'])->name('users.store');
     Route::get('/kampus', [CampusController::class, 'index'])->name('campuses.index');
     Route::get('/gedung', [BuildingController::class, 'index'])->name('buildings.index');
     Route::get('/gedung/create', [BuildingController::class, 'create'])->name('buildings.create');
