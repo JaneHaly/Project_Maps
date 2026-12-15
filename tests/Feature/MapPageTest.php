@@ -188,4 +188,55 @@ class MapPageTest extends TestCase
         $response->assertSee('data-campus-slug="kampus-a"', false);
         $response->assertSee('data-campus-name="Kampus A"', false);
     }
+
+    public function test_detail_card_indoor_link_contains_campus_and_building(): void
+    {
+        $campus = Campus::create(['slug' => 'kampus-a', 'name' => 'Kampus A']);
+
+        Building::create([
+            'campus_id' => $campus->id,
+            'slug' => 'gedung-a',
+            'name' => 'Gedung A',
+            'latitude' => -7.31,
+            'longitude' => 112.72,
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee(route('indoor', ['campus' => 'kampus-a', 'building' => 'gedung-a']));
+        $response->assertSee('data-indoor-base="' . route('indoor') . '"', false);
+        $response->assertDontSee('Halaman Indoor Explorer belum tersedia');
+
+        // Detail card desktop dan mobile sama-sama memiliki tautan.
+        $this->assertSame(2, substr_count($response->getContent(), 'data-detail="indoor"'));
+    }
+
+    public function test_detail_card_indoor_link_uses_campus_of_selected_building(): void
+    {
+        $campusA = Campus::create(['slug' => 'kampus-a', 'name' => 'Kampus A']);
+        $campusB = Campus::create(['slug' => 'kampus-b', 'name' => 'Kampus B']);
+
+        // "Alpha B" dipilih pertama karena urutan nama; kampusnya B.
+        Building::create([
+            'campus_id' => $campusB->id,
+            'slug' => 'alpha-b',
+            'name' => 'Alpha B',
+            'latitude' => -7.3,
+            'longitude' => 112.7,
+        ]);
+
+        Building::create([
+            'campus_id' => $campusA->id,
+            'slug' => 'zeta-a',
+            'name' => 'Zeta A',
+            'latitude' => -7.31,
+            'longitude' => 112.72,
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertSee(route('indoor', ['campus' => 'kampus-b', 'building' => 'alpha-b']));
+        $response->assertDontSee(route('indoor', ['campus' => 'kampus-a', 'building' => 'alpha-b']));
+    }
 }

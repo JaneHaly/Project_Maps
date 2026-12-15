@@ -79,6 +79,26 @@ export function initBuildingSelector() {
                 img.src = building.photo_url;
                 img.alt = building.name;
             });
+
+        updateIndoorLinks(building);
+    };
+
+    // Tautan Indoor Explorer membawa kampus & gedung yang sedang dipilih.
+    const updateIndoorLinks = (building) => {
+        document.querySelectorAll('[data-detail="indoor"]').forEach((link) => {
+            const base = link.dataset.indoorBase;
+            if (!base) return;
+
+            const url = new URL(base, window.location.origin);
+            url.searchParams.delete('campus');
+            url.searchParams.delete('building');
+            url.searchParams.delete('floor');
+
+            if (building.campus_slug) url.searchParams.set('campus', building.campus_slug);
+            if (building.id) url.searchParams.set('building', building.id);
+
+            link.setAttribute('href', url.pathname + url.search);
+        });
     };
 
     // Mengatur tampilan kartu sidebar desktop yang aktif.
