@@ -88,16 +88,13 @@
         <button type="submit" class="mt-2 h-11 w-full rounded-[10px] bg-navy font-bold text-white hover:bg-[#162943] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Masuk ke Peta Kampus</button>
       </form>
 
-      <div class="my-4 flex items-center gap-2 text-[11px] text-gray-500">
-        <span class="h-px flex-1 bg-gray-400"></span>Atau<span class="h-px flex-1 bg-gray-400"></span>
-      </div>
-      <button type="button" class="h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] text-[13px] font-bold text-navy hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Masuk dengan SSO UNESA</button>
+      
+      
 
       <!-- Navigasi ke Register & Tamu -->
       <p class="mt-5 text-center text-[11px] text-gray-600">
         Belum punya akun? <button type="button" id="switch-to-register" class="font-bold text-navy hover:underline">Daftar di sini</button>
       </p>
-      <a href="#" class="mt-2 block text-center text-[11px] text-gray-500 hover:text-navy">Lanjutkan sebagai Tamu &rarr;</a>
     </div>
   </section>
 
@@ -133,7 +130,7 @@
       <p class="mt-5 text-center text-[11px] text-gray-600">
         Sudah punya akun? <button type="button" id="switch-to-login" class="font-bold text-navy hover:underline">Masuk di sini</button>
       </p>
-      <a href="#" class="mt-2 block text-center text-[11px] text-gray-500 hover:text-navy">Lanjutkan sebagai Tamu &rarr;</a>
+      
     </div>
   </section>
 </main>
