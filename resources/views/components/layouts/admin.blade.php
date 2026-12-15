@@ -27,6 +27,19 @@
             <div class="flex min-w-0 items-center gap-gutter-md">
                 <a href="{{ route('map') }}" class="shrink-0"><x-ui.logo size="sm" /></a>
                 <span class="hidden sm:inline-flex"><x-ui.badge variant="accent">Admin</x-ui.badge></span>
+                
+                <a href="#"
+                   {{-- TODO: ganti dengan route tambah admin, misal route('admin.users.create') --}}
+                   class="inline-flex h-9 shrink-0 items-center justify-center gap-gutter-xs whitespace-nowrap rounded-md border border-border bg-surface px-gutter-md font-label text-label-md text-primary transition-colors duration-state-change hover:bg-background">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" x2="19" y1="8" y2="14"/>
+                        <line x1="22" x2="16" y1="11" y2="11"/>
+                    </svg>
+                    <span class="hidden sm:inline leading-none">Tambah Admin</span>
+                </a>
+
             </div>
 
             <div class="flex items-center gap-gutter-sm">
@@ -53,6 +66,12 @@
                                     <span class="min-w-0 flex-1 truncate">{{ $item['label'] }}</span>
                                 </a>
                             @endforeach
+                            <a href="#"
+                               {{-- TODO: ganti dengan route profil admin, misal route('admin.profile') --}}
+                               class="{{ $itemClass(false) }} border-t border-border mt-gutter-xs pt-gutter-sm">
+                                <x-ui.icon name="user" class="w-4 h-4 shrink-0" />
+                                <span class="min-w-0 flex-1 truncate">Profil</span>
+                            </a>
                         </nav>
                     </div>
                 </details>
@@ -84,9 +103,15 @@
                 </nav>
 
                 <div class="border-t border-border p-gutter-md">
-                    <p class="rounded-md bg-background px-gutter-md py-gutter-sm text-body-sm text-on-surface-muted">
-                        Area internal. Pembatasan akses admin akan ditambahkan setelah autentikasi terintegrasi.
-                    </p>
+                    <a href="#"
+                       {{-- TODO: ganti dengan route profil admin, misal route('admin.profile') --}}
+                       class="flex items-center gap-gutter-md rounded-md border border-border bg-background px-gutter-md py-gutter-sm font-label text-label-md text-on-surface transition-colors duration-state-change hover:bg-accent-container hover:text-on-accent-container">
+                        <x-ui.icon name="user" class="w-4 h-4 shrink-0 text-accent" />
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate">Profil</span>
+                            <span class="block truncate text-body-sm text-on-surface-muted">Pengaturan akun admin</span>
+                        </span>
+                    </a>
                 </div>
             </aside>
 
