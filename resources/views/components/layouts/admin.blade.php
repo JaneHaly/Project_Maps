@@ -28,8 +28,7 @@
                 <a href="{{ route('map') }}" class="shrink-0"><x-ui.logo size="sm" /></a>
                 <span class="hidden sm:inline-flex"><x-ui.badge variant="accent">Admin</x-ui.badge></span>
                 
-                <a href="#"
-                   {{-- TODO: ganti dengan route tambah admin, misal route('admin.users.create') --}}
+                <a href="{{ route('admin.users.create') }}"
                    class="inline-flex h-9 shrink-0 items-center justify-center gap-gutter-xs whitespace-nowrap rounded-md border border-border bg-surface px-gutter-md font-label text-label-md text-primary transition-colors duration-state-change hover:bg-background">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
