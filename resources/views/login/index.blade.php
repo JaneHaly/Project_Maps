@@ -115,7 +115,7 @@
             <p class="mb-3 text-red-500">{{ $errors->first() }}</p>
           @endif
         <label class="block">Nama Lengkap
-          <input id="reg-nama" name="name" value="{{ old('name') }}" type="text" required autocomplete="name" placeholder="Nama Mahasiswa / Dosen" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
+          <input id="reg-nama" name="name" value="{{ old('name') }}" type="text" required autocomplete="name" placeholder="Nama" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
         </label>
         <label class="mt-3 block">Email
           <input name="email" value="{{ old('email') }}" type="email" required autocomplete="email" placeholder="Nama@gmail.com" class="mt-1 block h-11 w-full rounded-[10px] border border-navy bg-[#f5f5f5] px-4 text-sm text-black placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-navy/50">
