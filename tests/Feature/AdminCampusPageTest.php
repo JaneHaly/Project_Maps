@@ -10,6 +10,13 @@ class AdminCampusPageTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsAdmin();
+    }
+
     public function test_admin_campus_page_lists_campuses_read_only(): void
     {
         Campus::create(['slug' => 'kampus-a', 'name' => 'Kampus A']);

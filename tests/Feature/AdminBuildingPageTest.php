@@ -14,6 +14,13 @@ class AdminBuildingPageTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsAdmin();
+    }
+
     private function makeCampus(string $slug = 'kampus-a', string $name = 'Kampus A'): Campus
     {
         return Campus::create(['slug' => $slug, 'name' => $name]);

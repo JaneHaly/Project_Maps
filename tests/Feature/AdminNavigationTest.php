@@ -12,6 +12,13 @@ class AdminNavigationTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsAdmin();
+    }
+
     /**
      * @return array{0: Campus, 1: Building, 2: FloorPlan}
      */

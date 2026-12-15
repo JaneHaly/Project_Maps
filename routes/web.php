@@ -26,9 +26,13 @@ Route::get('/map', [MapController::class, 'index'])->name('map.page');
 
 Route::get('/indoor', [IndoorController::class, 'index'])->name('indoor');
 
-// Admin Management (kerangka internal).
-// Belum memakai middleware role/admin; integrasi menunggu autentikasi admin.
-Route::prefix('admin')->name('admin.')->group(function () {
+// Admin Management.
+// Middleware dijalankan berurutan: login, role admin, lalu verifikasi 2FA.
+Route::middleware([
+    'auth',
+    AdminMiddleware::class,
+    TwoFactorMiddleware::class,
+])->prefix('admin')->name('admin.')->group(function () {
     Route::view('/', 'pages.admin.dashboard')->name('dashboard');
     Route::get('/tambah-admin', [AdminUserController::class, 'create'])->name('users.create');
     Route::post('/tambah-admin', [AdminUserController::class, 'store'])->name('users.store');
@@ -97,8 +101,8 @@ Route::get('/ubah-password', [LupaPasswordController::class, 'showResetForm'])
 Route::post('/ubah-password', [LupaPasswordController::class, 'updatePassword'])
     ->name('password.update');
 
-// Pengguna yang sudah login
-Route::view('/peta', 'peta')
+// Alias lama untuk pengguna yang sudah login; arahkan ke halaman Maps.
+Route::get('/peta', fn () => redirect()->route('map'))
     ->middleware('auth')
     ->name('peta');
 

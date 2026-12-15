@@ -17,6 +17,13 @@ class AdminFacilityTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAsAdmin();
+    }
+
     private function makeCampus(): Campus
     {
         return Campus::create(['slug' => 'kampus-a', 'name' => 'Kampus A']);
