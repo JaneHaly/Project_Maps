@@ -7,7 +7,7 @@
 @php
     $adminNav = [
         ['label' => 'Dashboard',    'route' => 'admin.dashboard',        'match' => 'admin.dashboard',      'icon' => 'layout-dashboard', 'hint' => 'Ringkasan area admin'],
-        ['label' => 'Kampus',       'route' => 'admin.campuses.index',   'match' => 'admin.campuses.*',     'icon' => 'graduation-cap',   'hint' => 'Data kampus (baca saja)'],
+        ['label' => 'Kampus',       'route' => 'admin.campuses.index',   'match' => 'admin.campuses.*',     'icon' => 'graduation-cap',   'hint' => 'Data kampus'],
         ['label' => 'Gedung',       'route' => 'admin.buildings.index',   'match' => 'admin.buildings.*',    'icon' => 'building-2',       'hint' => 'Kelola data gedung'],
         ['label' => 'Fasilitas',    'route' => 'admin.facilities.index',  'match' => 'admin.facilities.*',   'icon' => 'wifi',             'hint' => 'Fasilitas per gedung'],
         ['label' => 'Denah Lantai', 'route' => 'admin.floor-plans.index', 'match' => 'admin.floor-plans.*',  'icon' => 'layers',           'hint' => 'Denah per lantai gedung'],
