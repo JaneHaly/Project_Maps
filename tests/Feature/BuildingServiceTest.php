@@ -10,6 +10,7 @@ use App\Services\BuildingService;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class BuildingServiceTest extends TestCase
@@ -210,7 +211,7 @@ class BuildingServiceTest extends TestCase
             'longitude' => 112.7,
             'description' => 'Deskripsi gedung.',
             'address' => 'Jl. Contoh',
-            'photo_path' => 'images/buildings/relasi-lengkap.jpg',
+            'photo_path' => 'images/buildings/fakultas-teknik.jpg',
             'summary' => 'Ringkasan.',
             'badge_label' => 'Buka',
             'badge_variant' => 'success',
@@ -254,7 +255,49 @@ class BuildingServiceTest extends TestCase
         $this->assertEqualsWithDelta(-7.3, $data['lat'], 0.0000001);
         $this->assertEqualsWithDelta(112.7, $data['lng'], 0.0000001);
         $this->assertStringContainsString('2 Lantai', $data['indoor_label']);
-        $this->assertStringContainsString('images/buildings/relasi-lengkap.jpg', $data['photo_url']);
+        $this->assertSame(asset('images/buildings/fakultas-teknik.jpg'), $data['photo_url']);
+    }
+
+    public function test_photo_url_resolves_legacy_public_path(): void
+    {
+        $url = (new BuildingService())->photoUrlFromPath('images/buildings/fakultas-teknik.jpg');
+
+        $this->assertSame(asset('images/buildings/fakultas-teknik.jpg'), $url);
+        $this->assertFileExists(public_path('images/buildings/fakultas-teknik.jpg'));
+    }
+
+    public function test_photo_url_resolves_storage_public_path(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('building-photos/gedung-baru.jpg', 'isi');
+
+        $url = (new BuildingService())->photoUrlFromPath('building-photos/gedung-baru.jpg');
+
+        $this->assertSame(Storage::disk('public')->url('building-photos/gedung-baru.jpg'), $url);
+        $this->assertSame('/storage/building-photos/gedung-baru.jpg', $url);
+        $this->assertStringNotContainsString('ngrok', $url);
+        $this->assertStringContainsString('building-photos/gedung-baru.jpg', $url);
+        $this->assertStringNotContainsString('images/buildings', $url);
+    }
+
+    public function test_photo_url_uses_placeholder_for_empty_path(): void
+    {
+        $service = new BuildingService();
+        $placeholder = asset('images/buildings/placeholder.svg');
+
+        $this->assertSame($placeholder, $service->photoUrlFromPath(null));
+        $this->assertSame($placeholder, $service->photoUrlFromPath(''));
+        $this->assertSame($placeholder, $service->photoUrlFromPath('   '));
+    }
+
+    public function test_photo_url_uses_placeholder_when_file_is_missing(): void
+    {
+        Storage::fake('public');
+        $service = new BuildingService();
+        $placeholder = asset('images/buildings/placeholder.svg');
+
+        $this->assertSame($placeholder, $service->photoUrlFromPath('images/buildings/tidak-ada.jpg'));
+        $this->assertSame($placeholder, $service->photoUrlFromPath('building-photos/tidak-ada.jpg'));
     }
 
     public function test_campuses_come_from_database_in_name_order_including_campuses_without_buildings(): void

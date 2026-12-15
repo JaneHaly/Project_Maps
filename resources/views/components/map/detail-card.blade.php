@@ -37,12 +37,15 @@
                 <x-ui.icon name="navigation" class="w-4 h-4" />
                 <span class="font-label text-label-lg whitespace-nowrap">Navigation</span>
             </button>
-            {{-- Route indoor belum tersedia; tombol sengaja tanpa href dan dinonaktifkan. --}}
-            <button type="button" disabled aria-disabled="true" title="Halaman Indoor Explorer belum tersedia"
-                    class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-surface text-primary border border-border">
+            {{-- Tautan Indoor Explorer untuk gedung yang sedang dipilih.
+                 href diperbarui building-selector.js saat pilihan berubah. --}}
+            <a data-detail="indoor"
+               data-indoor-base="{{ route('indoor') }}"
+               href="{{ route('indoor', array_filter(['campus' => $building['campus_slug'] ?? null, 'building' => $building['id'] ?? null])) }}"
+               class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-surface text-primary border border-border">
                 <x-ui.icon name="door-open" class="w-4 h-4" />
                 <span class="font-label text-label-lg whitespace-nowrap">Indoor Explorer</span>
-            </button>
+            </a>
         </div>
     </article>
 </section>

@@ -8,6 +8,8 @@ export default {
     './resources/**/*.js',
     './app/**/*.php',
     './config/**/*.php',
+    // Class pada tampilan pagination bawaan Laravel (dipakai halaman Admin).
+    './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
   ],
   darkMode: 'class',
   theme: {
