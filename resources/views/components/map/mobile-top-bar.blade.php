@@ -7,10 +7,10 @@
         </div>
         <div class="flex items-center gap-gutter-xs">
             <x-ui.campus-dropdown variant="mobile" :campuses="$campuses" :current="$current" />
-            <button type="button" aria-label="Profil pengguna"
-                    class="w-9 h-9 rounded-full bg-surface/95 backdrop-blur-md border border-border shadow-sm flex items-center justify-center text-primary">
+            <a href="{{ route('profile.index') }}" aria-label="Profil pengguna"
+               class="w-9 h-9 rounded-full bg-surface/95 backdrop-blur-md border border-border shadow-sm flex items-center justify-center text-primary">
                 <x-ui.icon name="user" class="w-4 h-4" />
-            </button>
+            </a>
         </div>
     </header>
 

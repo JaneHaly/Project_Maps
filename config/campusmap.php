@@ -46,7 +46,7 @@ return [
     'navigation' => [
         ['label' => 'Map',             'mobile_label' => 'Map',        'icon' => 'map',      'route' => 'map'],
         ['label' => 'Indoor Explorer', 'mobile_label' => 'Indoor',     'icon' => 'layers',   'route' => 'indoor'],
-        ['label' => 'Profile',         'mobile_label' => 'Profile',    'icon' => 'user',     'route' => null, 'desktop' => false],
+        ['label' => 'Profile',         'mobile_label' => 'Profile',    'icon' => 'user',     'route' => 'profile.index', 'desktop' => false],
     ],
 
     // Key array = id gedung (dipakai di URL/JS). Foto ada di public/images/buildings/.

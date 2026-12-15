@@ -23,10 +23,7 @@
                                 <option value="{{ $building->id }}" @selected($selectedBuilding?->id === $building->id)>{{ $building->name }}</option>
                             @endforeach
                         </select>
-                        <button type="submit"
-                                class="inline-flex h-10 items-center justify-center rounded-md border border-border px-gutter-md font-label text-label-md text-primary hover:bg-background">
-                            Filter
-                        </button>
+
                     </form>
                 @endif
 

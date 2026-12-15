@@ -65,8 +65,8 @@
                                     <span class="min-w-0 flex-1 truncate">{{ $item['label'] }}</span>
                                 </a>
                             @endforeach
-                            <a href="#"
-                               {{-- TODO: ganti dengan route profil admin, misal route('admin.profile') --}}
+                            <a href="{{ route('profile.index') }}"
+                               {{-- Profil akun pengguna yang sedang login. --}}
                                class="{{ $itemClass(false) }} border-t border-border mt-gutter-xs pt-gutter-sm">
                                 <x-ui.icon name="user" class="w-4 h-4 shrink-0" />
                                 <span class="min-w-0 flex-1 truncate">Profil</span>
@@ -102,8 +102,8 @@
                 </nav>
 
                 <div class="border-t border-border p-gutter-md">
-                    <a href="#"
-                       {{-- TODO: ganti dengan route profil admin, misal route('admin.profile') --}}
+                    <a href="{{ route('profile.index') }}"
+                       {{-- Profil akun pengguna yang sedang login. --}}
                        class="flex items-center gap-gutter-md rounded-md border border-border bg-background px-gutter-md py-gutter-sm font-label text-label-md text-on-surface transition-colors duration-state-change hover:bg-accent-container hover:text-on-accent-container">
                         <x-ui.icon name="user" class="w-4 h-4 shrink-0 text-accent" />
                         <span class="min-w-0 flex-1">
